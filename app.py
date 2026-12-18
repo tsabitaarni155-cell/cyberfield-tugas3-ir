@@ -1,7 +1,8 @@
-"""CYBERFIELD — Modern Information Retrieval Research Demo (Task 3).
+"""CYBERFIELD V2 — Modern Information Retrieval Research Lab (Task 3).
 
-Research algorithms, corpus, cached embeddings, and evaluation outputs are
-imported unchanged from src/, cache/, evaluation/, and results/.
+All retrieval algorithms, corpus data, cached embeddings, and evaluation
+metrics are imported unchanged from src/, data/, index/, cache/, evaluation/,
+and results/.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ from ui.components import (
     compute_comparison_stats,
     esc,
     load_manifest_summary,
+    render_hero_pipeline_svg,
     render_metric_bars,
     render_results_list,
 )
@@ -39,9 +41,8 @@ def get_engine(need_semantic: bool = False) -> ModernSearchEngine:
     """Cache the search engine; lazy-load semantic embeddings/model only when needed."""
     engine = ModernSearchEngine(ROOT)
     if need_semantic:
-        # Uses verified cached document embeddings (cache/doc_embeddings.npz).
-        # The pretrained Sentence Transformers model encodes queries on demand
-        # and is never retrained or fine-tuned here.
+        # Loads verified document embeddings from cache/doc_embeddings.npz.
+        # Pretrained Sentence Transformers model encodes queries on demand only.
         engine.prepare_semantic(show_progress=False)
     return engine
 
@@ -58,11 +59,20 @@ def execute_search(query: str, method: str, k: int) -> list[dict]:
         return engine.search(query, method, k)
 
 
-def render_section_heading(kicker: str, title: str, description: str = "", tight: bool = False) -> None:
-    cls = "section-head tight" if tight else "section-head"
+def render_section_heading(
+    kicker: str,
+    title: str,
+    description: str = "",
+    tag: str = "",
+    page_intro: bool = False,
+) -> None:
+    cls = "section-head page-intro" if page_intro else "section-head"
+    tag_html = f'<span class="section-tag">{esc(tag)}</span>' if tag else ""
     st.markdown(
-        f'<section class="{cls}"><div class="eyebrow"><span class="eyebrow-square"></span>'
-        f"{esc(kicker)}</div><h2>{esc(title)}</h2><p>{esc(description)}</p></section>",
+        f'<section class="{cls}">'
+        f'<div><div class="eyebrow"><span class="eyebrow-dot"></span>{esc(kicker)}</div>'
+        f"<h2>{esc(title)}</h2><p>{esc(description)}</p></div>"
+        f"{tag_html}</section>",
         unsafe_allow_html=True,
     )
 
@@ -82,70 +92,98 @@ def on_sample_compare(sample: str) -> None:
     st.session_state["submitted_compare"] = sample
 
 
-# ─── Masthead & Navigation ────────────────────────────────────────────────────
-st.markdown(
-    '<header class="site-head">'
-    '<div class="identity">'
-    '<div class="identity-mark" aria-hidden="true">C<span>·</span></div>'
-    '<div><span class="identity-name">CYBERFIELD</span>'
-    '<span class="identity-caption">INTELLIGENCE SEARCH LAB</span></div>'
-    "</div>"
-    '<div class="head-meta"><span class="live-dot" aria-hidden="true"></span>'
-    '<span>MODERN IR / TUGAS 03</span>'
-    '<span class="head-divider">/</span>'
-    '<span>UMM INFORMATIKA · 2026</span></div>'
-    "</header>",
-    unsafe_allow_html=True,
-)
-
-page = st.radio(
-    "Navigasi halaman",
-    ["Pencarian", "Bandingkan", "Evaluasi", "Metodologi"],
-    horizontal=True,
-    label_visibility="collapsed",
-    key="page_nav",
-)
-
-# ─── Page 1: Pencarian ────────────────────────────────────────────────────────
-if page == "Pencarian":
+# ─── 3-Zone Product Navigation Bar ────────────────────────────────────────────
+nav_left, nav_mid, nav_right = st.columns([2.2, 3.8, 2.2], vertical_alignment="center")
+with nav_left:
     st.markdown(
-        '<section class="hero">'
-        '<div class="eyebrow"><span class="eyebrow-square"></span>'
-        "MODERN INFORMATION RETRIEVAL / 001</div>"
-        '<h1>Lebih dari <em>kata.</em><br>Temukan <span class="outline">makna.</span></h1>'
-        '<div class="hero-footer">'
-        "<p>Laboratorium temu kembali informasi untuk korpus 148 artikel keamanan siber "
-        "Wikipedia Bahasa Indonesia—menghubungkan pencocokan leksikal klasik, pencarian "
-        "semantik berbasis Transformer, dan fusi peringkat Hybrid RRF.</p>"
-        '<div class="hero-symbol" aria-hidden="true"><span>↗</span></div>'
+        '<div class="nav-brand">'
+        '<div class="nav-brand-left">'
+        '<div class="brand-mark" aria-hidden="true">C<span>·</span></div>'
+        '<div><span class="brand-name">CYBERFIELD</span>'
+        '<span class="brand-sub">Intelligence Search Lab</span></div>'
         "</div>"
-        "</section>",
+        '<div class="mobile-status-pill"><span class="status-dot" aria-hidden="true"></span>2026</div>'
+        "</div>",
         unsafe_allow_html=True,
     )
-
+with nav_mid:
+    page = st.radio(
+        "Navigasi halaman",
+        ["Pencarian", "Bandingkan", "Evaluasi", "Metodologi"],
+        horizontal=True,
+        label_visibility="collapsed",
+        key="page_nav",
+    )
+with nav_right:
     st.markdown(
-        '<div class="stats-row">'
-        "<div><b>148</b><span>ARTIKEL TERINDEKS</span></div>"
-        "<div><b>04</b><span>METODE RETRIEVAL</span></div>"
-        '<div><b>384<span class="dim">D</span></b><span>DIMENSI EMBEDDING</span></div>'
-        "<div><b>15</b><span>QUERY EVALUASI</span></div>"
+        '<div class="nav-status">'
+        '<span class="status-dot" aria-hidden="true"></span>'
+        "<span>Research Project 2026</span>"
         "</div>",
         unsafe_allow_html=True,
     )
 
+# ─── Page 1: Pencarian ────────────────────────────────────────────────────────
+if page == "Pencarian":
+    # Compact Asymmetric Editorial Hero (62% / 38%) so search appears rapidly above the fold
+    st.markdown(
+        '<section class="hero-grid">'
+        '<div class="hero-left">'
+        '<div class="eyebrow"><span class="eyebrow-dot"></span>MODERN INFORMATION RETRIEVAL / TUGAS 03</div>'
+        '<h1>Lebih dari <em>kata.</em><br>Temukan <span class="outline">makna.</span></h1>'
+        '<p class="hero-lead">Laboratorium temu kembali informasi untuk korpus 148 artikel keamanan '
+        "siber Wikipedia Bahasa Indonesia—membandingkan pemeringkatan leksikal klasik, pencarian "
+        "semantik Transformer 384D, dan fusi Hybrid RRF.</p>"
+        '<div class="hero-actions">'
+        '<a class="hero-cta" href="#search-workspace">Mulai Pencarian <span class="cta-arrow" aria-hidden="true">↓</span></a>'
+        '<span class="hero-meta-inline">UMM INFORMATIKA · MINILM-L12-V2 · CC BY-SA 4.0</span>'
+        "</div>"
+        "</div>"
+        f'<div class="hero-right">{render_hero_pipeline_svg()}</div>'
+        "</section>",
+        unsafe_allow_html=True,
+    )
+
+    # Slim Research Statistics Strip
+    st.markdown(
+        '<div class="metrics-strip">'
+        '<div class="metric-cell"><div class="metric-top"><b>148</b></div>'
+        '<span class="metric-label">Indexed Documents</span>'
+        '<span class="metric-hint">Korpus Wikipedia ID (D1–D148)</span></div>'
+        '<div class="metric-cell"><div class="metric-top"><b>04</b></div>'
+        '<span class="metric-label">Retrieval Methods</span>'
+        '<span class="metric-hint">BM25 · TF-IDF · Semantic · Hybrid</span></div>'
+        '<div class="metric-cell"><div class="metric-top"><b>384<span class="dim">D</span></b></div>'
+        '<span class="metric-label">Semantic Embeddings</span>'
+        '<span class="metric-hint">1,161 chunk · L2-normalized</span></div>'
+        '<div class="metric-cell"><div class="metric-top"><b>15</b></div>'
+        '<span class="metric-label">Evaluation Queries</span>'
+        '<span class="metric-hint">Ground truth tetap · @5</span></div>'
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+    # Primary Feature: Search Workspace
+    st.markdown('<div id="search-workspace"></div>', unsafe_allow_html=True)
+
+    active_method_label = st.session_state.get("selected_method", "Semantic Search")
+    active_method_key = METHODS.get(active_method_label, "semantic")
+    active_meta = METHOD_META[active_method_key]
+
     render_section_heading(
         "01 / SEARCH WORKSPACE",
         "Mulai pencarian",
-        "Masukkan istilah teknis, frasa, atau pertanyaan berbahasa Indonesia, lalu pilih metode pemeringkatan.",
+        "Ketik istilah teknis, frasa, atau pertanyaan berbahasa Indonesia lalu pilih metode pemeringkatan.",
+        tag=active_meta["tag"],
     )
 
     with st.form("search_form", border=False):
         st.text_input(
             "Pertanyaan atau kata kunci",
-            placeholder="Contoh: bagaimana cara mencegah phishing atau injeksi SQL?",
+            placeholder="Contoh: bagaimana cara melindungi akun dari phishing atau injeksi SQL?",
             key="query_input",
         )
-        col_method, col_k = st.columns([3.2, 1], gap="medium")
+        col_method, col_k = st.columns([3.3, 1], gap="medium")
         with col_method:
             st.radio(
                 "Metode retrieval",
@@ -160,7 +198,7 @@ if page == "Pencarian":
                 format_func=lambda n: f"Top-{n} dokumen",
                 key="selected_k",
             )
-        col_submit, col_reset = st.columns([4, 1], gap="small")
+        col_submit, col_reset = st.columns([4.2, 1], gap="small")
         with col_submit:
             submitted = st.form_submit_button(
                 "Jelajahi dokumen   ↗",
@@ -174,6 +212,7 @@ if page == "Pencarian":
                 use_container_width=True,
             )
 
+    # Re-read active method after form interaction
     active_method_label = st.session_state.get("selected_method", "Semantic Search")
     active_method_key = METHODS.get(active_method_label, "semantic")
     active_meta = METHOD_META[active_method_key]
@@ -181,7 +220,7 @@ if page == "Pencarian":
     st.markdown(
         f'<div class="method-strip">'
         f'<span><strong>{esc(active_meta["label"])}:</strong> {esc(active_meta["description"])}</span>'
-        f'<span class="method-strip-tag">{esc(active_meta["tag"])}</span>'
+        f'<span class="method-strip-tag">{esc(active_meta["score_label"])}</span>'
         f"</div>",
         unsafe_allow_html=True,
     )
@@ -211,7 +250,7 @@ if page == "Pencarian":
             st.markdown('<div class="results-divider"></div>', unsafe_allow_html=True)
             st.markdown(
                 f'<div class="results-heading">'
-                f'<div><div class="eyebrow"><span class="eyebrow-square"></span>02 / SEARCH OUTPUT</div>'
+                f'<div><div class="eyebrow"><span class="eyebrow-dot"></span>02 / EDITORIAL INDEX</div>'
                 f'<h2>Hasil pencarian <span class="count-pill">{len(found):02d}</span></h2>'
                 f'<p>“{esc(current_query)}” · {esc(active_meta["label"])} · Top-{limit}</p></div>'
                 f'<div class="results-aside">SUMBER: WIKIPEDIA ID<br>{esc(active_meta["score_label"])}</div>'
@@ -221,11 +260,11 @@ if page == "Pencarian":
             if not found:
                 st.markdown(
                     '<div class="empty-prompt">'
-                    '<div class="empty-arrow" aria-hidden="true">∅</div>'
+                    '<div class="empty-icon" aria-hidden="true">∅</div>'
                     "<div><strong>Tidak ada dokumen yang cocok secara leksikal.</strong>"
-                    "<p>Istilah pada query tidak ditemukan dalam inverted index korpus 148 artikel ini. "
-                    "Coba kata kunci keamanan siber lain atau beralih ke <strong>Semantic Search</strong> "
-                    "untuk mencocokkan makna kalimat.</p></div></div>",
+                    "<p>Istilah pada query tidak ditemukan di inverted index 148 artikel keamanan siber. "
+                    "Coba kata kunci lain atau beralih ke <strong>Semantic Search</strong> untuk "
+                    "pencocokan makna kalimat.</p></div></div>",
                     unsafe_allow_html=True,
                 )
             else:
@@ -235,25 +274,24 @@ if page == "Pencarian":
                 )
                 st.markdown(
                     f'<div class="caveat"><strong>Skala skor {esc(active_meta["label"])}.</strong> '
-                    f'{esc(active_meta["scale_note"])} Bandingkan urutan dan relevansi dokumen, '
-                    "bukan besaran numerik lintas metode.</div>",
+                    f'{esc(active_meta["scale_note"])} Gunakan urutan peringkat dan relevansi dokumen '
+                    "sebagai dasar analisis—jangan bandingkan besaran skor mentah lintas metode.</div>",
                     unsafe_allow_html=True,
                 )
         except Exception as exc:
             st.error(
-                "Mesin pencari belum dapat memproses query ini. "
-                "Untuk Semantic Search dan Hybrid RRF, pastikan dependensi terpasang dan koneksi internet "
-                "tersedia saat unduhan pertama model pretrained."
+                "Mesin pencari belum dapat memproses query ini. Untuk Semantic Search dan Hybrid RRF, "
+                "pastikan dependensi terpasang dan koneksi internet tersedia saat unduhan pertama model pretrained."
             )
             with st.expander("Detail teknis kesalahan"):
                 st.code(str(exc))
     else:
         st.markdown(
             '<div class="empty-prompt">'
-            '<div class="empty-arrow" aria-hidden="true">↗</div>'
+            '<div class="empty-icon" aria-hidden="true">⌕</div>'
             "<div><strong>Siap untuk eksplorasi korpus.</strong>"
-            "<p>Halaman awal tidak menjalankan inferensi otomatis. Masukkan kata kunci atau pilih salah "
-            "satu contoh query di atas untuk melihat peringkat nyata dari 148 artikel keamanan siber.</p>"
+            "<p>Halaman awal tidak menjalankan inferensi otomatis. Ketik query pada panel di atas atau "
+            "pilih salah satu contoh query penelitian untuk melihat peringkat nyata dari 148 artikel.</p>"
             "</div></div>",
             unsafe_allow_html=True,
         )
@@ -263,13 +301,14 @@ elif page == "Bandingkan":
     render_section_heading(
         "02 / RANKING COMPARISON",
         "Satu query. Tiga perspektif.",
-        "Bandingkan peringkat BM25 (leksikal), Semantic Search (vektor padat), dan Hybrid RRF "
-        "pada korpus dan query yang identik.",
-        tight=True,
+        "Bandingkan peringkat BM25 (leksikal), Semantic Search (vektor padat 384D), dan Hybrid RRF "
+        "(fusi peringkat) pada korpus dan query yang identik.",
+        tag="BM25 × SEMANTIC × HYBRID",
+        page_intro=True,
     )
 
     with st.form("comparison_form", border=False):
-        col_q, col_k = st.columns([3.5, 1], gap="medium")
+        col_q, col_k = st.columns([3.6, 1], gap="medium")
         with col_q:
             compare_q = st.text_input(
                 "Query perbandingan",
@@ -278,8 +317,8 @@ elif page == "Bandingkan":
                 key="compare_input",
             )
         with col_k:
-            compare_k = st.selectbox(
-                "Top-k",
+            st.selectbox(
+                "Jumlah hasil",
                 [5, 10],
                 format_func=lambda n: f"Top-{n}",
                 key="compare_k",
@@ -317,7 +356,7 @@ elif page == "Bandingkan":
 
             stats = compute_comparison_stats(output)
             st.markdown(
-                f'<div class="compare-summary">'
+                f'<div class="compare-telemetry">'
                 f'<div><b>{stats["bm25_semantic"]}/{k_val}</b><span>IRISAN BM25 ∩ SEMANTIC</span></div>'
                 f'<div><b>{stats["bm25_hybrid"]}/{k_val}</b><span>IRISAN BM25 ∩ HYBRID</span></div>'
                 f'<div><b>{stats["semantic_hybrid"]}/{k_val}</b><span>IRISAN SEMANTIC ∩ HYBRID</span></div>'
@@ -328,21 +367,22 @@ elif page == "Bandingkan":
             st.markdown(
                 f'<div class="compare-note"><strong>Query: “{esc(active_compare)}”</strong> · '
                 f'Total <strong>{stats["unique_total"]} dokumen unik</strong> terambil pada Top-{k_val}. '
-                "Skor BM25, cosine similarity, dan RRF memiliki skala numerik yang berbeda—gunakan urutan "
-                "peringkat dan irisan <code>doc_id</code> sebagai dasar perbandingan, bukan besaran skornya.</div>",
+                "Skor BM25, cosine similarity, dan RRF memiliki skala numerik berbeda—bandingkan urutan "
+                "peringkat dan irisan <code>doc_id</code>, bukan besar angkanya.</div>",
                 unsafe_allow_html=True,
             )
 
             columns_spec = [
-                ("bm25", "BM25", "LEXICAL / 01", "Kecocokan istilah & panjang dokumen"),
-                ("semantic", "Semantic Search", "DENSE / 02", "Cosine similarity embedding 384D"),
-                ("hybrid", "Hybrid RRF", "FUSION / 03", "Reciprocal Rank Fusion (k=60)"),
+                ("bm25", "BM25", "LEXICAL / 01", "Kecocokan istilah & panjang dokumen", False),
+                ("semantic", "Semantic Search", "DENSE / 02", "Cosine similarity embedding 384D", True),
+                ("hybrid", "Hybrid RRF", "FUSION / 03", "Reciprocal Rank Fusion (k=60)", False),
             ]
             cols = st.columns(3, gap="medium")
-            for col, (m_key, m_name, m_tag, m_sub) in zip(cols, columns_spec):
+            for col, (m_key, m_name, m_tag, m_sub, is_accent) in zip(cols, columns_spec):
                 with col:
+                    head_cls = "compare-col-head accent-head" if is_accent else "compare-col-head"
                     st.markdown(
-                        f'<div class="compare-col-head">'
+                        f'<div class="{head_cls}">'
                         f'<div class="eyebrow">{esc(m_tag)}</div>'
                         f"<h3>{esc(m_name)}</h3>"
                         f'<p class="compare-col-sub">{esc(m_sub)}</p>'
@@ -352,7 +392,7 @@ elif page == "Bandingkan":
                     if not output[m_key]:
                         st.markdown(
                             '<div class="empty-prompt">'
-                            '<div class="empty-arrow" aria-hidden="true">∅</div>'
+                            '<div class="empty-icon" aria-hidden="true">∅</div>'
                             "<div><strong>0 dokumen.</strong>"
                             "<p>Tidak ada kecocokan untuk metode ini pada query tersebut.</p></div></div>",
                             unsafe_allow_html=True,
@@ -374,7 +414,7 @@ elif page == "Bandingkan":
     else:
         st.markdown(
             '<div class="empty-prompt">'
-            '<div class="empty-arrow" aria-hidden="true">≋</div>'
+            '<div class="empty-icon" aria-hidden="true">≋</div>'
             "<div><strong>Eksplorasi perbedaan peringkat secara berdampingan.</strong>"
             "<p>Klik <em>Bandingkan peringkat</em> atau pilih salah satu contoh query di atas untuk "
             "melihat bagaimana BM25, Semantic Search, dan Hybrid RRF mengurutkan 148 artikel secara berbeda.</p>"
@@ -387,9 +427,10 @@ elif page == "Evaluasi":
     render_section_heading(
         "03 / EMPIRICAL EVALUATION",
         "Hasil yang dapat diuji.",
-        "Seluruh metrik dibaca langsung dari berkas eksperimen aktual (results/summary_at5.csv "
-        "dan results/metrics_at5.csv) pada 15 query tetap dan ground truth yang sama.",
-        tight=True,
+        "Seluruh metrik dibaca langsung dari hasil eksperimen aktual (results/summary_at5.csv "
+        "dan results/metrics_at5.csv) pada 15 query tetap dan ground truth yang identik.",
+        tag="15 QUERIES · K=5",
+        page_intro=True,
     )
 
     csv_path = ROOT / "results" / "summary_at5.csv"
@@ -406,22 +447,22 @@ elif page == "Evaluasi":
 
         st.markdown(
             f'<div class="eval-feature">'
-            f'<div><div class="eyebrow">HIGHEST OBSERVED MAP@5</div>'
+            f'<div><div class="eyebrow"><span class="eyebrow-dot"></span>HIGHEST OBSERVED MAP@5</div>'
             f'<div class="eval-feature-value">{float(leader_map["MAP@5"]):.4f}</div>'
-            f'<div class="eval-feature-sub">{esc(leader_map["Label"])} · 15 QUERIES · K=5</div></div>'
+            f'<div class="eval-feature-sub">{esc(leader_map["Label"])} · 15 QUERIES · TOP-5</div></div>'
             f'<div class="eval-feature-right">'
             f'<div class="eval-mini-grid">'
             f'<div><b>{float(leader_recall["Recall@5"]):.4f}</b><span>TERTINGGI RECALL@5 ({esc(leader_recall["Label"])})</span></div>'
             f'<div><b>{float(leader_prec["Precision@5"]):.4f}</b><span>TERTINGGI PRECISION@5 ({esc(leader_prec["Label"])})</span></div>'
             f"</div>"
-            f'<p class="eval-feature-text">MAP@5 mengukur ketepatan sekaligus posisi urutan dokumen relevan. '
+            f'<p class="eval-feature-text">MAP@5 menilai ketepatan sekaligus posisi urutan dokumen relevan. '
             "Angka ini mencerminkan performa terukur pada korpus 148 artikel dan 15 query evaluasi "
             "eksperimen ini—bukan klaim generalisasi pada seluruh domain.</p>"
             f"</div></div>",
             unsafe_allow_html=True,
         )
 
-        st.markdown('<div class="eyebrow table-kicker">RINGKASAN METRIK / K=5</div>', unsafe_allow_html=True)
+        st.markdown('<div class="eyebrow table-kicker">RINGKASAN METRIK / PER METODE</div>', unsafe_allow_html=True)
         table = (
             df[["Label", "Precision@5", "Recall@5", "MRR@5", "MAP@5"]]
             .sort_values("MAP@5", ascending=False)
@@ -440,7 +481,10 @@ elif page == "Evaluasi":
             use_container_width=True,
         )
 
-        st.markdown('<div class="eyebrow chart-kicker">PERBANDINGAN VISUAL / PER METRIK</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="eyebrow chart-kicker eval-switcher-wrap">DISTRIBUSI VISUAL / PILIH METRIK</div>',
+            unsafe_allow_html=True,
+        )
         metric_choice = st.radio(
             "Pilih metrik untuk grafik",
             ["MAP@5", "Precision@5", "Recall@5", "MRR@5"],
@@ -452,9 +496,9 @@ elif page == "Evaluasi":
 
         st.markdown(
             '<div class="caveat"><strong>Catatan metodologis & batasan evaluasi.</strong> '
-            "Label relevansi ground truth disusun berbasis topik/judul pada 148 artikel dan belum "
-            "melalui adjudikasi multi-anotator independen. Evaluasi Precision@5, Recall@5, MRR@5, dan "
-            "MAP@5 menggunakan 15 query identik dari <code>evaluation/queries.csv</code>.</div>",
+            "Label relevansi ground truth disusun berbasis topik/judul pada 148 artikel dan belum melalui "
+            "adjudikasi multi-anotator independen. Evaluasi Precision@5, Recall@5, MRR@5, dan MAP@5 "
+            "menggunakan 15 query tetap dari <code>evaluation/queries.csv</code>.</div>",
             unsafe_allow_html=True,
         )
 
@@ -493,40 +537,40 @@ else:
     render_section_heading(
         "04 / RESEARCH ARCHITECTURE",
         "Di balik hasil pencarian.",
-        "Alur eksperimen sistematis dari korpus Tugas 1, baseline klasik Tugas 2, hingga "
-        "representasi semantik dan fusi Hybrid RRF pada Tugas 3.",
-        tight=True,
+        "Arsitektur sistematis dari korpus Tugas 1, baseline leksikal Tugas 2, hingga representasi "
+        "semantik 384 dimensi dan fusi Hybrid RRF pada Tugas 3.",
+        tag="PRETRAINED INFERENCE",
+        page_intro=True,
     )
 
     manifest = load_manifest_summary(ROOT / "cache" / "manifest.json")
-
-    st.markdown(
-        '<div class="pipeline-strip">'
-        '<div class="pipe-node"><span>TAHAP 01</span><strong>Korpus 148 Dok</strong>'
-        "<small>Artikel keamanan siber Wikipedia ID</small></div>"
-        '<div class="pipe-node"><span>TAHAP 02</span><strong>Index Klasik</strong>'
-        "<small>Preprocessing, inverted index, BM25 & TF-IDF</small></div>"
-        '<div class="pipe-node"><span>TAHAP 03</span><strong>Chunk & Embed</strong>'
-        "<small>70 kata, overlap 14, maks. 12 chunk/dok</small></div>"
-        '<div class="pipe-node"><span>TAHAP 04</span><strong>Cosine & RRF</strong>'
-        "<small>Semantic 384D + Hybrid RRF (k=60)</small></div>"
-        '<div class="pipe-node"><span>TAHAP 05</span><strong>Evaluasi @5</strong>'
-        "<small>15 query tetap · P@5, R@5, MRR, MAP</small></div>"
-        "</div>",
-        unsafe_allow_html=True,
-    )
-
     if manifest:
         sha_short = manifest["corpus_sha256"][:12] if manifest.get("corpus_sha256") else "—"
         st.markdown(
-            '<div class="spec-grid">'
-            f'<div><span>MODEL PRETRAINED</span><b>paraphrase-multilingual-MiniLM-L12-v2</b></div>'
+            '<div class="dark-spec-strip">'
+            '<div><span>MODEL PRETRAINED</span><b>paraphrase-multilingual-MiniLM-L12-v2</b></div>'
             f'<div><span>EMBEDDING CACHE</span><b>{manifest["n_documents"]} dok · {manifest["n_chunks"]:,} chunk</b></div>'
             f'<div><span>CHUNKING & DIMENSI</span><b>{manifest["chunk_words"]}w / {manifest["chunk_overlap"]}ov · {manifest["dim"]}D</b></div>'
             f'<div><span>CORPUS SHA-256</span><b>{esc(sha_short)}…</b></div>'
             "</div>",
             unsafe_allow_html=True,
         )
+
+    st.markdown(
+        '<div class="pipeline-strip">'
+        '<div class="pipe-node"><span>01 / CORPUS</span><strong>148 Dokumen</strong>'
+        "<small>Artikel keamanan siber Wikipedia ID</small></div>"
+        '<div class="pipe-node"><span>02 / LEXICAL</span><strong>Index Klasik</strong>'
+        "<small>Preprocessing, inverted index, BM25 & TF-IDF</small></div>"
+        '<div class="pipe-node"><span>03 / DENSE</span><strong>Chunk & Embed</strong>'
+        "<small>70 kata, overlap 14, maks. 12 chunk/dok</small></div>"
+        '<div class="pipe-node"><span>04 / FUSION</span><strong>Cosine & RRF</strong>'
+        "<small>Semantic 384D + Hybrid RRF (k=60)</small></div>"
+        '<div class="pipe-node"><span>05 / EVAL</span><strong>Metrik @5</strong>'
+        "<small>15 query tetap · P@5, R@5, MRR, MAP</small></div>"
+        "</div>",
+        unsafe_allow_html=True,
+    )
 
     pipeline_rows = [
         (
@@ -551,29 +595,42 @@ else:
         (
             "04",
             "Inferensi pretrained (tanpa training ulang)",
-            "Aplikasi web menggunakan cache embedding dokumen yang sudah terverifikasi dari eksperimen Colab "
+            "Aplikasi web memakai cache embedding dokumen terverifikasi dari eksperimen Colab "
             "(cache/doc_embeddings.npz). Saat pencarian Semantic/Hybrid dijalankan, hanya teks query yang "
-            "di-encode secara real-time oleh model pretrained yang sama—tidak ada fine-tuning atau mock ranking.",
+            "di-encode secara real-time oleh model pretrained yang sama—tidak ada fine-tuning atau hasil simulasi.",
         ),
         (
             "05",
             "Penggabungan Hybrid RRF",
             "Reciprocal Rank Fusion (k=60) menggabungkan urutan hasil BM25 dan Semantic Search berdasarkan "
-            "posisi peringkat (1/(60+rank)), sehingga tidak terpengaruh perbedaan skala skor kedua metode.",
+            "posisi peringkat (1/(60+rank)), sehingga kebal terhadap perbedaan skala skor antarmetode.",
         ),
         (
             "06",
             "Evaluasi & reproduktibilitas",
-            "Keempat metode diuji pada 15 query tetap dan ground truth yang identik (evaluation/queries.csv) "
+            "Keempat metode diuji pada 15 query tetap dan ground truth yang sama (evaluation/queries.csv) "
             "dengan metrik Precision@5, Recall@5, MRR@5, dan MAP@5 yang tersimpan di results/summary_at5.csv.",
         ),
     ]
-
     method_html = "".join(
         f'<div class="method-row"><span>{num}</span><h3>{esc(name)}</h3><p>{esc(desc)}</p></div>'
         for num, name, desc in pipeline_rows
     )
     st.markdown(f'<div class="method-list">{method_html}</div>', unsafe_allow_html=True)
+
+    st.markdown(
+        '<div class="matrix-grid">'
+        '<div class="matrix-card"><span>LEXICAL</span><h4>BM25</h4>'
+        "<p>Kuat untuk istilah teknis eksak (mis. CVE, SQL); sensitif terhadap perbedaan kosakata/sinonim.</p></div>"
+        '<div class="matrix-card"><span>VSM</span><h4>TF-IDF + Cosine</h4>'
+        "<p>Baseline ruang vektor klasik yang transparan dengan skala cosine 0–1; tidak menangkap parafrase.</p></div>"
+        '<div class="matrix-card"><span>DENSE 384D</span><h4>Semantic Search</h4>'
+        "<p>Menangkap kedekatan makna kalimat/sinonim (mis. phishing ↔ pengelabuan) via MiniLM multilingual.</p></div>"
+        '<div class="matrix-card"><span>FUSION K=60</span><h4>Hybrid RRF</h4>'
+        "<p>Memadukan peringkat BM25 dan Semantic tanpa bias skala skor; mencatat MAP@5 tertinggi (0.6944).</p></div>"
+        "</div>",
+        unsafe_allow_html=True,
+    )
 
     st.markdown(
         '<div class="caveat"><strong>Integritas penelitian & atribusi lisensi.</strong> '
@@ -583,7 +640,7 @@ else:
         unsafe_allow_html=True,
     )
 
-# ─── Footer ───────────────────────────────────────────────────────────────────
+# ─── Footer Colophon ──────────────────────────────────────────────────────────
 st.markdown(
     '<footer class="site-footer">'
     "<div><strong>CYBERFIELD</strong><span>INTELLIGENCE SEARCH LAB · EXPLORE THE SIGNAL.</span></div>"

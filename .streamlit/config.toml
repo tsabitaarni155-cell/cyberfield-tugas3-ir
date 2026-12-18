@@ -1,14 +1,15 @@
 [theme]
 base = "light"
-primaryColor = "#d97836"
-backgroundColor = "#f8f8f5"
-secondaryBackgroundColor = "#f0f0eb"
-textColor = "#111210"
+primaryColor = "#C65D24"
+backgroundColor = "#F7F7F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#141414"
 font = "sans serif"
 
 [server]
 headless = true
 maxUploadSize = 50
+fileWatcherType = "none"
 
 [browser]
 gatherUsageStats = false

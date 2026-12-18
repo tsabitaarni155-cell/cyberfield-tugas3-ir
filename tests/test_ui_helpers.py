@@ -11,6 +11,7 @@ from ui.components import (
     compute_comparison_stats,
     esc,
     load_manifest_summary,
+    render_hero_pipeline_svg,
     render_metric_bars,
     render_results_list,
     safe_url,
@@ -111,6 +112,14 @@ def test_classical_search_edge_cases():
     assert [d["doc_id"] for d in top5] == [d["doc_id"] for d in top10[:5]]
 
 
+def test_hero_pipeline_svg_renders_clean_architecture():
+    svg = render_hero_pipeline_svg()
+    assert "<svg" in svg
+    assert "MiniLM" in svg
+    assert "BM25 / TF-IDF" in svg
+    assert "384D" in svg
+
+
 def test_streamlit_app_pages_and_classical_search():
     """End-to-end UI flow check using Streamlit's official AppTest harness."""
     import pytest
@@ -139,7 +148,7 @@ def test_streamlit_app_pages_and_classical_search():
     assert not at.error
     bm25_html = "\n".join(m.value for m in at.markdown)
     assert "D32" in bm25_html
-    assert "01 / RANK" in bm25_html
+    assert "result-rank-num" in bm25_html
     assert "id.wikipedia.org" in bm25_html
 
     # TF-IDF Top-10 for "keamanan jaringan" returns 10 results
