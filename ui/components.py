@@ -78,6 +78,97 @@ SAMPLE_QUERIES: list[str] = [
 ]
 
 
+SMOOTH_SCROLL_BRIDGE_HTML: str = """
+<script>
+(function() {
+  try {
+    const parentWin = window.parent;
+    const doc = parentWin.document;
+    if (!doc || parentWin.__cfSmoothMotionBound) return;
+    parentWin.__cfSmoothMotionBound = true;
+
+    const prefersReduced = () =>
+      parentWin.matchMedia && parentWin.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function getScroller() {
+      const candidates = [
+        doc.querySelector('section[data-testid="stMain"]'),
+        doc.querySelector('[data-testid="stAppViewContainer"]'),
+        doc.scrollingElement,
+        doc.documentElement
+      ];
+      for (const el of candidates) {
+        if (el && el.scrollHeight > el.clientHeight + 4) return el;
+      }
+      return doc.scrollingElement || doc.documentElement;
+    }
+
+    function easeOutQuart(t) {
+      return 1 - Math.pow(1 - t, 4);
+    }
+
+    function smoothScrollTo(scroller, targetTop, duration, onDone) {
+      const startTop = scroller.scrollTop;
+      const delta = targetTop - startTop;
+      if (Math.abs(delta) < 2 || prefersReduced()) {
+        scroller.scrollTop = targetTop;
+        if (onDone) onDone();
+        return;
+      }
+      const startTime = performance.now();
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        scroller.scrollTop = startTop + delta * easeOutQuart(progress);
+        if (progress < 1) {
+          parentWin.requestAnimationFrame(step);
+        } else if (onDone) {
+          onDone();
+        }
+      }
+      parentWin.requestAnimationFrame(step);
+    }
+
+    doc.addEventListener('click', function(ev) {
+      const cta = ev.target.closest && ev.target.closest('a.hero-cta[href="#search-workspace"]');
+      if (cta) {
+        ev.preventDefault();
+        const anchor = doc.getElementById('search-workspace');
+        if (!anchor) return;
+        const scroller = getScroller();
+        const scrollerRect = scroller.getBoundingClientRect ? scroller.getBoundingClientRect() : { top: 0 };
+        const anchorRect = anchor.getBoundingClientRect();
+        const targetTop = Math.max(0, scroller.scrollTop + (anchorRect.top - scrollerRect.top) - 24);
+        smoothScrollTo(scroller, targetTop, 760, function() {
+          const form = doc.querySelector('[data-testid="stForm"]');
+          if (form) {
+            form.classList.remove('search-arrived');
+            void form.offsetWidth;
+            form.classList.add('search-arrived');
+            setTimeout(() => form.classList.remove('search-arrived'), 1100);
+          }
+          const inp = doc.querySelector('input[aria-label="Pertanyaan atau kata kunci"]');
+          if (inp && inp.focus) {
+            try { inp.focus({ preventScroll: true }); } catch (_) {}
+          }
+        });
+        return;
+      }
+
+      const navLabel = ev.target.closest && ev.target.closest('[data-testid="stHorizontalBlock"] [data-testid="stRadio"] label');
+      if (navLabel && navLabel.closest('[data-testid="stHorizontalBlock"]')?.querySelector('.nav-brand')) {
+        const scroller = getScroller();
+        if (scroller && scroller.scrollTop > 100) {
+          smoothScrollTo(scroller, 0, 420);
+        }
+      }
+    }, true);
+  } catch (_) {}
+})();
+</script>
+"""
+
+
 def esc(value: object) -> str:
     """HTML-escape any dynamic text before injecting into markup."""
     return html.escape(str(value), quote=True)
@@ -101,58 +192,109 @@ def format_crawl_date(value: object) -> str:
 
 
 def render_hero_pipeline_svg() -> str:
-    """Render a lightweight, architectural SVG diagram of the IR retrieval pipeline.
+    """Render an airy, modern architectural SVG visualization of the IR pipeline.
 
-    Pure vector markup + subtle CSS stroke pulse (disabled under prefers-reduced-motion).
-    Reflects actual Cyberfield Tugas 3 specs: 148 docs, 1,161 chunks, 384D, RRF k=60.
+    Light studio aesthetic with subtle geometric grid, corner crop-marks,
+    smooth cubic Bezier signal curves, hexagonal Semantic/RRF fusion core,
+    and Top-k ranked document previews. Pure SVG + CSS motion (disabled under
+    prefers-reduced-motion). Zero copied assets; reflects real Tugas 3 specs.
     """
     return (
-        '<div class="hero-diagram-card" aria-label="Diagram arsitektur retrieval Cyberfield">'
+        '<div class="hero-diagram-card" aria-label="Visualisasi interaktif arsitektur retrieval Cyberfield">'
         '<div class="diagram-head">'
-        '<span class="diagram-title">RETRIEVAL TELEMETRY</span>'
+        '<span class="diagram-title"><span class="diagram-dot"></span>RETRIEVAL ARCHITECTURE</span>'
         '<span class="diagram-spec">384D · RRF K=60</span>'
         "</div>"
-        '<svg class="pipeline-svg" viewBox="0 0 420 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">'
-        # Subtle architectural grid
-        '<line x1="20" y1="60" x2="400" y2="60" stroke="#242625" stroke-width="1"/>'
-        '<line x1="20" y1="120" x2="400" y2="120" stroke="#242625" stroke-width="1"/>'
-        '<line x1="20" y1="180" x2="400" y2="180" stroke="#242625" stroke-width="1"/>'
-        # Base connector lines
-        '<path d="M98 44 H146 V92 H174" stroke="#363937" stroke-width="1.25"/>'
-        '<path d="M98 44 H146 V164 H174" stroke="#363937" stroke-width="1.25"/>'
-        '<path d="M294 92 H316 V128 H332" stroke="#363937" stroke-width="1.25"/>'
-        '<path d="M294 164 H316 V128 H332" stroke="#363937" stroke-width="1.25"/>'
-        # Animated signal lines (subtle copper flow)
-        '<path class="svg-signal" d="M98 44 H146 V92 H174" stroke="#C65D24" stroke-width="1.5"/>'
-        '<path class="svg-signal delay" d="M98 44 H146 V164 H174" stroke="#C65D24" stroke-width="1.5"/>'
-        '<path class="svg-signal delay2" d="M294 92 H316 V128 H332" stroke="#C65D24" stroke-width="1.5"/>'
-        '<path class="svg-signal delay2" d="M294 164 H316 V128 H332" stroke="#C65D24" stroke-width="1.5"/>'
-        # Node 01: Query
-        '<rect x="16" y="22" width="82" height="44" rx="3" fill="#242625" stroke="#3C3F3D"/>'
-        '<text x="26" y="40" fill="#898A85" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="0.08em">01 / INPUT</text>'
-        '<text x="26" y="55" fill="#F5F4EE" font-family="Manrope, sans-serif" font-size="11.5" font-weight="700">Query ID</text>'
-        # Node 02A: Dense Semantic
-        '<rect x="174" y="68" width="120" height="48" rx="3" fill="#242625" stroke="#C65D24" stroke-opacity="0.85"/>'
-        '<circle cx="185" cy="83" r="3" fill="#C65D24" class="svg-pulse"/>'
-        '<text x="194" y="86" fill="#E3976B" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="0.08em">EMBEDDING</text>'
-        '<text x="184" y="104" fill="#F5F4EE" font-family="Manrope, sans-serif" font-size="11" font-weight="600">MiniLM · 384D</text>'
-        # Node 02B: Classical Lexical
-        '<rect x="174" y="140" width="120" height="48" rx="3" fill="#242625" stroke="#3C3F3D"/>'
-        '<text x="184" y="158" fill="#898A85" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="0.08em">LEXICAL INDEX</text>'
-        '<text x="184" y="176" fill="#F5F4EE" font-family="Manrope, sans-serif" font-size="11" font-weight="600">BM25 / TF-IDF</text>'
-        # Node 03: Ranking Output
-        '<rect x="332" y="96" width="74" height="64" rx="3" fill="#C65D24"/>'
-        '<text x="342" y="117" fill="#F5F4EE" fill-opacity="0.82" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="0.08em">RANKING</text>'
-        '<text x="342" y="135" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="12" font-weight="700">Top-k</text>'
-        '<text x="342" y="150" fill="#F5F4EE" font-family="IBM Plex Mono, monospace" font-size="8.5">RRF · Cos</text>'
-        # Bottom corpus axis label
-        '<text x="16" y="218" fill="#898A85" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="0.08em">'
-        "CORPUS: 148 ARTIKEL · 1,161 CHUNKS · PRETRAINED INFERENCE"
-        "</text>"
+        '<svg class="pipeline-svg" viewBox="0 0 460 258" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">'
+        "<defs>"
+        '<pattern id="cfGrid" width="20" height="20" patternUnits="userSpaceOnUse">'
+        '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="#EAEBE5" stroke-width="0.75"/>'
+        "</pattern>"
+        '<filter id="softNodeShadow" x="-12%" y="-12%" width="124%" height="130%">'
+        '<feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#141414" flood-opacity="0.05"/>'
+        "</filter>"
+        "</defs>"
+        # Subtle architectural dot/grid background + editorial corner crop marks
+        '<rect x="6" y="6" width="448" height="246" rx="8" fill="url(#cfGrid)"/>'
+        '<path d="M12 22 V12 H22 M438 12 H448 V22 M12 236 V246 H22 M438 246 H448 V236" stroke="#C8C9C2" stroke-width="1.2" stroke-linecap="round"/>'
+        # Smooth cubic Bezier connector curves (left inputs -> center hex core)
+        '<path d="M124 56 C168 56, 166 124, 198 128" stroke="#D5D6D0" stroke-width="1.35"/>'
+        '<path d="M124 128 C158 128, 172 128, 198 128" stroke="#D5D6D0" stroke-width="1.35"/>'
+        '<path d="M124 200 C168 200, 166 132, 198 128" stroke="#D5D6D0" stroke-width="1.35"/>'
+        # Smooth cubic Bezier connector curves (center hex core -> right ranked outputs)
+        '<path d="M262 128 C294 124, 294 56, 332 56" stroke="#D5D6D0" stroke-width="1.35"/>'
+        '<path d="M262 128 C292 128, 304 128, 332 128" stroke="#D5D6D0" stroke-width="1.35"/>'
+        '<path d="M262 128 C294 132, 294 200, 332 200" stroke="#D5D6D0" stroke-width="1.35"/>'
+        # Flowing Copper Signal Pulses along Bezier curves
+        '<path class="svg-signal s1" d="M124 56 C168 56, 166 124, 198 128" stroke="#C65D24" stroke-width="1.8" stroke-linecap="round"/>'
+        '<path class="svg-signal s2" d="M124 128 C158 128, 172 128, 198 128" stroke="#C65D24" stroke-width="1.8" stroke-linecap="round"/>'
+        '<path class="svg-signal s3" d="M124 200 C168 200, 166 132, 198 128" stroke="#171918" stroke-width="1.6" stroke-linecap="round"/>'
+        '<path class="svg-signal s4" d="M262 128 C294 124, 294 56, 332 56" stroke="#C65D24" stroke-width="1.9" stroke-linecap="round"/>'
+        '<path class="svg-signal s5" d="M262 128 C292 128, 304 128, 332 128" stroke="#171918" stroke-width="1.5" stroke-linecap="round"/>'
+        '<path class="svg-signal s6" d="M262 128 C294 132, 294 200, 332 200" stroke="#898A85" stroke-width="1.4" stroke-linecap="round"/>'
+        # Left Input Node 1: Query ID
+        '<g class="svg-float f1" filter="url(#softNodeShadow)">'
+        '<rect x="20" y="34" width="104" height="44" rx="7" fill="#FFFFFF" stroke="#DDDED9" stroke-width="1.1"/>'
+        '<rect x="30" y="45" width="22" height="22" rx="5" fill="#FBF1EB"/>'
+        '<circle cx="40" cy="55" r="4.5" stroke="#C65D24" stroke-width="1.5"/>'
+        '<line x1="43.5" y1="58.5" x2="46.5" y2="61.5" stroke="#C65D24" stroke-width="1.5" stroke-linecap="round"/>'
+        '<text x="60" y="53" fill="#898A85" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="0.08em">INPUT</text>'
+        '<text x="60" y="65" fill="#141414" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700">Query ID</text>'
+        "</g>"
+        # Left Input Node 2: MiniLM 384D
+        '<g class="svg-float f2" filter="url(#softNodeShadow)">'
+        '<rect x="20" y="106" width="104" height="44" rx="7" fill="#FFFFFF" stroke="#C65D24" stroke-opacity="0.55" stroke-width="1.15"/>'
+        '<rect x="30" y="117" width="22" height="22" rx="5" fill="#171918"/>'
+        '<circle cx="41" cy="128" r="3.5" fill="#C65D24" class="svg-pulse"/>'
+        '<text x="60" y="125" fill="#C65D24" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="0.08em">DENSE</text>'
+        '<text x="60" y="137" fill="#141414" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700">384D Vec</text>'
+        "</g>"
+        # Left Input Node 3: Lexical BM25
+        '<g class="svg-float f3" filter="url(#softNodeShadow)">'
+        '<rect x="20" y="178" width="104" height="44" rx="7" fill="#FFFFFF" stroke="#DDDED9" stroke-width="1.1"/>'
+        '<rect x="30" y="189" width="22" height="22" rx="5" fill="#F2F2EE"/>'
+        '<line x1="35" y1="196" x2="47" y2="196" stroke="#141414" stroke-width="1.5" stroke-linecap="round"/>'
+        '<line x1="35" y1="200" x2="44" y2="200" stroke="#62635F" stroke-width="1.5" stroke-linecap="round"/>'
+        '<line x1="35" y1="204" x2="46" y2="204" stroke="#898A85" stroke-width="1.5" stroke-linecap="round"/>'
+        '<text x="60" y="197" fill="#898A85" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="0.08em">LEXICAL</text>'
+        '<text x="60" y="209" fill="#141414" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700">BM25/IDF</text>'
+        "</g>"
+        # Central Hexagonal Semantic / RRF Fusion Core
+        '<g class="svg-core">'
+        '<circle cx="230" cy="128" r="40" stroke="#C65D24" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 5" class="svg-orbit"/>'
+        '<polygon points="230,94 259,111 259,145 230,162 201,145 201,111" fill="#FFFFFF" stroke="#C65D24" stroke-width="1.6" filter="url(#softNodeShadow)"/>'
+        '<polygon points="230,104 251,116 251,140 230,152 209,140 209,116" fill="#FBF1EB" stroke="#C65D24" stroke-opacity="0.35" stroke-width="1"/>'
+        '<circle cx="230" cy="128" r="5" fill="#C65D24" class="svg-pulse"/>'
+        '<text x="230" y="180" text-anchor="middle" fill="#62635F" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" letter-spacing="0.09em">COSINE × RRF</text>'
+        "</g>"
+        # Right Output 1 (Top-1 Highlighted Rank)
+        '<g class="svg-float f2" filter="url(#softNodeShadow)">'
+        '<rect x="332" y="34" width="108" height="44" rx="7" fill="#FFFFFF" stroke="#C65D24" stroke-width="1.35"/>'
+        '<rect x="342" y="45" width="20" height="20" rx="4" fill="#C65D24"/>'
+        '<text x="352" y="58.5" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">01</text>'
+        '<rect x="370" y="48" width="58" height="5" rx="2.5" fill="#171918"/>'
+        '<rect x="370" y="58" width="42" height="4" rx="2" fill="#C65D24" fill-opacity="0.55"/>'
+        "</g>"
+        # Right Output 2 (Rank 02)
+        '<g class="svg-float f3" filter="url(#softNodeShadow)">'
+        '<rect x="332" y="106" width="108" height="44" rx="7" fill="#FFFFFF" stroke="#DDDED9" stroke-width="1.1"/>'
+        '<rect x="342" y="117" width="20" height="20" rx="4" fill="#F2F2EE"/>'
+        '<text x="352" y="130.5" text-anchor="middle" fill="#62635F" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">02</text>'
+        '<rect x="370" y="120" width="50" height="5" rx="2.5" fill="#62635F" fill-opacity="0.55"/>'
+        '<rect x="370" y="130" width="34" height="4" rx="2" fill="#DDDED9"/>'
+        "</g>"
+        # Right Output 3 (Rank 03)
+        '<g class="svg-float f1" filter="url(#softNodeShadow)">'
+        '<rect x="332" y="178" width="108" height="44" rx="7" fill="#FFFFFF" stroke="#DDDED9" stroke-width="1.1"/>'
+        '<rect x="342" y="189" width="20" height="20" rx="4" fill="#F2F2EE"/>'
+        '<text x="352" y="202.5" text-anchor="middle" fill="#898A85" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">03</text>'
+        '<rect x="370" y="192" width="44" height="5" rx="2.5" fill="#898A85" fill-opacity="0.45"/>'
+        '<rect x="370" y="202" width="28" height="4" rx="2" fill="#EAEBE5"/>'
+        "</g>"
         "</svg>"
         '<div class="diagram-foot">'
-        '<span><em>Query</em> → <em>Embedding</em> → <em>Similarity</em> → <em>Ranking</em></span>'
-        "<span>VERIFIED CACHE</span>"
+        '<span><em>Query</em> → <em>BM25 / TF-IDF</em> × <em>MiniLM 384D</em> → <em>Top-k</em></span>'
+        "<span>148 DOCS</span>"
         "</div>"
         "</div>"
     )

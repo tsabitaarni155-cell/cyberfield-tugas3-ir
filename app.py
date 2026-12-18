@@ -10,12 +10,14 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 from src.modern_engine import ModernSearchEngine
 from ui.components import (
     METHOD_META,
     METHODS,
     SAMPLE_QUERIES,
+    SMOOTH_SCROLL_BRIDGE_HTML,
     compute_comparison_stats,
     esc,
     load_manifest_summary,
@@ -40,6 +42,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 st.markdown(f"<style>{CSS}</style>", unsafe_allow_html=True)
+components.html(SMOOTH_SCROLL_BRIDGE_HTML, height=0, width=0)
 
 
 def route_container(route_slug: str):

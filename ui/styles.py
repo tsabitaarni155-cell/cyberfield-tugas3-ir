@@ -37,26 +37,58 @@ CSS = r"""
     --t-page: 540ms;
 }
 
-/* ─── Choreographed Motion System (Expo-Out, GPU-Composited) ──────────────── */
+/* ─── Choreographed Motion System (Blur-Dissolve + Expo-Out, GPU-Composited) */
 @keyframes routeGlide {
     0% {
         opacity: 0;
-        transform: translate3d(0, 14px, 0);
+        transform: translate3d(0, 18px, 0) scale(0.992);
+        filter: blur(4px);
+    }
+    55% {
+        filter: blur(0px);
     }
     100% {
         opacity: 1;
-        transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0px);
     }
 }
 
 @keyframes routeRevealSoft {
     0% {
         opacity: 0;
-        transform: translate3d(0, 10px, 0) scale(0.992);
+        transform: translate3d(0, 14px, 0) scale(0.985);
+        filter: blur(3px);
     }
     100% {
         opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0px);
+    }
+}
+
+@keyframes svgFloat {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -3px, 0); }
+}
+
+@keyframes svgOrbit {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes arrivalPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(198, 93, 36, 0.34), 0 4px 18px rgba(198, 93, 36, 0.12);
+        border-color: var(--accent);
+    }
+    65% {
+        box-shadow: 0 0 0 6px rgba(198, 93, 36, 0.08), 0 4px 18px rgba(198, 93, 36, 0.06);
+        border-color: var(--accent);
+    }
+    100% {
+        box-shadow: 0 1px 2px rgba(20, 20, 20, 0.03);
+        border-color: var(--border);
     }
 }
 
@@ -135,8 +167,27 @@ CSS = r"""
 /* Soften Streamlit's abrupt stale-element dimming during route transitions */
 [data-stale="true"],
 [data-testid="stElementContainer"][data-stale="true"] {
-    opacity: 0.84 !important;
-    transition: opacity 220ms var(--ease-expo) !important;
+    opacity: 0.88 !important;
+    filter: blur(0.6px);
+    transition: opacity 240ms var(--ease-expo), filter 240ms var(--ease-expo) !important;
+}
+
+/* Smooth scrolling across all Streamlit scroll containers */
+html, body,
+[data-testid="stAppViewContainer"],
+section[data-testid="stMain"] {
+    scroll-behavior: smooth !important;
+}
+
+#search-workspace {
+    scroll-margin-top: 24px;
+}
+
+/* Collapse zero-height smooth-scroll bridge iframe container */
+[data-testid="stElementContainer"]:has(iframe[height="0"]) {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 /* Top viewport copper hairline transition indicator on every route switch */
@@ -500,31 +551,53 @@ select:focus-visible,
 }
 
 .hero-cta {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 11px 20px;
+    padding: 12px 22px;
     background: var(--accent);
     color: #FFFFFF !important;
     text-decoration: none !important;
-    border-radius: 4px;
+    border-radius: 5px;
     font: 600 13.5px/1.2 var(--font-body);
     letter-spacing: -0.005em;
-    transition: background var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
+    transition: transform 240ms var(--ease-expo), box-shadow 260ms var(--ease-expo);
+}
+
+.hero-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--dark-bg);
+    transform: translateX(-101%);
+    transition: transform 360ms var(--ease-expo);
+    z-index: -1;
 }
 
 .hero-cta:hover {
-    background: var(--accent-hover);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(20, 20, 20, 0.14);
     color: #FFFFFF !important;
 }
 
+.hero-cta:hover::before {
+    transform: translateX(0);
+}
+
+.hero-cta:active {
+    transform: translateY(0) scale(0.975);
+}
+
 .hero-cta .cta-arrow {
-    transition: transform var(--t-fast) var(--ease-out);
+    display: inline-block;
+    transition: transform 280ms var(--ease-expo);
 }
 
 .hero-cta:hover .cta-arrow {
-    transform: translateY(2px);
+    transform: translateY(3px);
 }
 
 .hero-meta-inline {
@@ -533,13 +606,21 @@ select:focus-visible,
     color: var(--ink-muted);
 }
 
-/* Right SVG Retrieval Telemetry Card */
+/* Right Light Architectural SVG Retrieval Card */
 .hero-diagram-card {
-    background: var(--dark-bg);
-    border: 1px solid var(--dark-border);
-    border-radius: 6px;
-    padding: 16px 18px 14px;
-    color: var(--dark-ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 16px 13px;
+    color: var(--ink);
+    box-shadow: 0 2px 10px rgba(20, 20, 20, 0.03);
+    transition: border-color 280ms var(--ease-expo), transform 320ms var(--ease-expo), box-shadow 320ms var(--ease-expo);
+}
+
+.hero-diagram-card:hover {
+    border-color: #C7C8C1;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(20, 20, 20, 0.06);
 }
 
 .diagram-head {
@@ -548,20 +629,32 @@ select:focus-visible,
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 10px;
-    border-bottom: 1px solid var(--dark-surface);
+    border-bottom: 1px solid #ECECE7;
     margin-bottom: 8px;
 }
 
 .diagram-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     font: 600 10px/1 var(--font-mono);
-    letter-spacing: 0.12em;
-    color: var(--dark-ink);
+    letter-spacing: 0.11em;
+    color: var(--ink);
+}
+
+.diagram-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    animation: softPulse 2.6s ease-in-out infinite;
 }
 
 .diagram-spec {
     font: 500 10px/1 var(--font-mono);
     letter-spacing: 0.08em;
-    color: #E3976B;
+    color: var(--accent);
 }
 
 .pipeline-svg {
@@ -571,17 +664,28 @@ select:focus-visible,
 }
 
 .svg-signal {
-    stroke-dasharray: 18 162;
+    stroke-dasharray: 22 158;
     stroke-dashoffset: 180;
-    animation: signalFlow 3.4s linear infinite;
+    animation: signalFlow 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.svg-signal.delay {
-    animation-delay: 0.9s;
+.svg-signal.s2 { animation-delay: 0.55s; }
+.svg-signal.s3 { animation-delay: 1.1s; }
+.svg-signal.s4 { animation-delay: 1.45s; }
+.svg-signal.s5 { animation-delay: 1.95s; }
+.svg-signal.s6 { animation-delay: 2.35s; }
+
+.svg-float {
+    animation: svgFloat 5.2s ease-in-out infinite;
 }
 
-.svg-signal.delay2 {
-    animation-delay: 1.7s;
+.svg-float.f2 { animation-delay: 1.2s; }
+.svg-float.f3 { animation-delay: 2.4s; }
+
+.svg-orbit {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: svgOrbit 26s linear infinite;
 }
 
 .svg-pulse {
@@ -593,16 +697,17 @@ select:focus-visible,
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--dark-surface);
-    font: 500 10px/1.3 var(--font-mono);
+    padding-top: 9px;
+    border-top: 1px solid #ECECE7;
+    font: 500 9.5px/1.3 var(--font-mono);
     letter-spacing: 0.06em;
-    color: var(--dark-muted);
+    color: var(--ink-muted);
 }
 
 .diagram-foot em {
     font-style: normal;
-    color: var(--dark-ink);
+    color: var(--ink);
+    font-weight: 600;
 }
 
 /* ─── Slim Research Metrics Strip ─────────────────────────────────────────── */
@@ -736,6 +841,11 @@ select:focus-visible,
     border-radius: 6px !important;
     padding: 24px 26px 22px !important;
     box-shadow: 0 1px 2px rgba(20, 20, 20, 0.03) !important;
+    transition: border-color 280ms var(--ease-expo), box-shadow 320ms var(--ease-expo);
+}
+
+[data-testid="stForm"].search-arrived {
+    animation: arrivalPulse 1050ms var(--ease-expo) both;
 }
 
 .stTextInput label p,
@@ -914,18 +1024,34 @@ select:focus-visible,
     font-size: 13.5px !important;
 }
 
-/* Buttons & Primary Copper CTA */
+/* Signature Studio Buttons: Curtain-Sweep Primary + Accent-Edge Secondary */
 .stButton button,
 .stFormSubmitButton button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     font: 500 13px/1.3 var(--font-body) !important;
     border: 1px solid var(--border) !important;
-    border-radius: 4px !important;
+    border-radius: 5px !important;
     box-shadow: none !important;
     min-height: 44px !important;
     padding: 9px 14px !important;
     background: var(--surface) !important;
     color: var(--ink) !important;
-    transition: background var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-fast) var(--ease-out) !important;
+    transition: background 240ms var(--ease-expo), border-color 240ms var(--ease-expo), color 240ms var(--ease-expo), transform 240ms var(--ease-expo), box-shadow 260ms var(--ease-expo) !important;
+}
+
+.stButton button::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom center;
+    transition: transform 280ms var(--ease-expo);
 }
 
 .stButton button:hover,
@@ -933,12 +1059,17 @@ select:focus-visible,
     background: var(--accent-tint) !important;
     border-color: var(--accent) !important;
     color: var(--accent) !important;
-    transform: translateY(-1.5px);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(198, 93, 36, 0.09) !important;
+}
+
+.stButton button:hover::before {
+    transform: scaleY(1);
 }
 
 .stButton button:active,
 .stFormSubmitButton button:active {
-    transform: translateY(0) scale(0.985) !important;
+    transform: translateY(0) scale(0.978) !important;
 }
 
 .stButton button p,
@@ -946,6 +1077,11 @@ select:focus-visible,
     font-size: 13px !important;
     color: inherit !important;
     margin: 0 !important;
+    transition: transform 240ms var(--ease-expo);
+}
+
+.stButton button:hover p {
+    transform: translateX(2px);
 }
 
 .stFormSubmitButton button[kind="primary"],
@@ -958,6 +1094,18 @@ select:focus-visible,
     padding: 11px 22px !important;
 }
 
+.stFormSubmitButton button[kind="primary"]::before,
+[data-testid="stFormSubmitButton"] button[kind="primaryFormSubmit"]::before,
+[data-testid="stFormSubmitButton"] button[data-testid="stBaseButton-primaryFormSubmit"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--dark-bg);
+    transform: translateX(-101%);
+    transition: transform 360ms var(--ease-expo);
+    z-index: -1;
+}
+
 .stFormSubmitButton button[kind="primary"] p,
 [data-testid="stFormSubmitButton"] button[kind="primaryFormSubmit"] p,
 [data-testid="stFormSubmitButton"] button[data-testid="stBaseButton-primaryFormSubmit"] p {
@@ -968,10 +1116,17 @@ select:focus-visible,
 .stFormSubmitButton button[kind="primary"]:hover,
 [data-testid="stFormSubmitButton"] button[kind="primaryFormSubmit"]:hover,
 [data-testid="stFormSubmitButton"] button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
-    background: var(--accent-hover) !important;
-    border-color: var(--accent-hover) !important;
+    background: var(--accent) !important;
+    border-color: var(--dark-bg) !important;
     color: #FFFFFF !important;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(20, 20, 20, 0.14) !important;
+}
+
+.stFormSubmitButton button[kind="primary"]:hover::before,
+[data-testid="stFormSubmitButton"] button[kind="primaryFormSubmit"]:hover::before,
+[data-testid="stFormSubmitButton"] button[data-testid="stBaseButton-primaryFormSubmit"]:hover::before {
+    transform: translateX(0);
 }
 
 /* Active method description strip */
