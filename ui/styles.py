@@ -211,12 +211,13 @@ select:focus-visible,
     animation: softPulse 3s ease-in-out infinite;
 }
 
-/* Hide decorative radio circle globally while preserving accessible <input> */
+/* Hide decorative radio circle on BOTH BaseWeb (<=1.57) and React Aria (>=1.58 Cloud) while preserving <input> */
 [data-testid="stRadio"] {
     margin: 0 !important;
 }
 
-[data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"] > div:first-child {
+[data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"] > div:first-child,
+[data-testid="stRadio"] div[role="radiogroup"] label[data-testid="stRadioOption"] > div > div:first-child:not([data-testid="stMarkdownContainer"]) {
     display: none !important;
 }
 
@@ -234,7 +235,7 @@ select:focus-visible,
     flex-wrap: nowrap !important;
 }
 
-[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"] {
+[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label {
     position: relative;
     background: transparent !important;
     border: none !important;
@@ -247,7 +248,7 @@ select:focus-visible,
     cursor: pointer;
 }
 
-[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]::after {
+[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label::after {
     content: "";
     position: absolute;
     left: 0;
@@ -260,7 +261,7 @@ select:focus-visible,
     transition: transform var(--t-med) var(--ease-out);
 }
 
-[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"] p {
+[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label p {
     color: var(--ink-secondary) !important;
     font: 500 13.5px/1 var(--font-body) !important;
     letter-spacing: -0.005em;
@@ -268,24 +269,26 @@ select:focus-visible,
     transition: color var(--t-fast) ease;
 }
 
-[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:hover p {
+[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label:hover p {
     color: var(--ink) !important;
 }
 
-[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:hover::after {
+[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label:hover::after {
     transform: scaleX(1);
 }
 
-[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {
+[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) p,
+[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-selected="true"] p {
     color: var(--accent) !important;
     font-weight: 600 !important;
 }
 
-[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked)::after {
+[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked)::after,
+[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-selected="true"]::after {
     transform: scaleX(1);
 }
 
-[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:focus-visible) {
+[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label:has(input:focus-visible) {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
@@ -669,8 +672,8 @@ select:focus-visible,
     flex-wrap: wrap !important;
 }
 
-[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"],
-[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"] {
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label,
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label {
     position: relative;
     background: transparent !important;
     border: 1px solid transparent !important;
@@ -685,33 +688,37 @@ select:focus-visible,
     transition: background var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 
-[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"] p,
-[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"] p {
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label p,
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label p {
     color: var(--ink-secondary) !important;
     font: 500 13px/1.2 var(--font-body) !important;
     margin: 0 !important;
     transition: color var(--t-fast) ease;
 }
 
-[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:hover,
-[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:hover {
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label:hover,
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label:hover {
     background: var(--surface) !important;
     border-color: var(--border) !important;
 }
 
-[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:hover p,
-[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:hover p {
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label:hover p,
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label:hover p {
     color: var(--ink) !important;
 }
 
-[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked),
-[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) {
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked),
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-selected="true"],
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked),
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label[data-selected="true"] {
     background: var(--dark-bg) !important;
     border-color: var(--dark-bg) !important;
 }
 
-[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked)::before,
-[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked)::before {
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked)::before,
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-selected="true"]::before,
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked)::before,
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label[data-selected="true"]::before {
     content: "";
     width: 6px;
     height: 6px;
@@ -720,14 +727,16 @@ select:focus-visible,
     flex-shrink: 0;
 }
 
-[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p,
-[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) p,
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-selected="true"] p,
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) p,
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label[data-selected="true"] p {
     color: var(--dark-ink) !important;
     font-weight: 600 !important;
 }
 
-[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:focus-visible),
-[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:focus-visible) {
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:focus-visible),
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:focus-visible) {
     outline: 2px solid var(--accent) !important;
     outline-offset: 2px !important;
 }
@@ -1693,7 +1702,7 @@ select:focus-visible,
         width: 100% !important;
     }
 
-    [data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"] {
+    [data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label {
         width: 100% !important;
         background: var(--surface) !important;
         border: 1px solid var(--border) !important;
@@ -1703,11 +1712,12 @@ select:focus-visible,
         min-height: 42px;
     }
 
-    [data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]::after {
+    [data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label::after {
         display: none !important;
     }
 
-    [data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) {
+    [data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked),
+    [data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label[data-selected="true"] {
         background: var(--accent-tint) !important;
         border-color: var(--accent) !important;
     }
@@ -1756,7 +1766,7 @@ select:focus-visible,
         width: 100% !important;
     }
 
-    [data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"] {
+    [data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label {
         justify-content: center;
         padding: 9px 8px !important;
     }
