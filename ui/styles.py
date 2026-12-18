@@ -175,7 +175,7 @@ CSS = r"""
 /* Smooth scrolling across all Streamlit scroll containers */
 html, body,
 [data-testid="stAppViewContainer"],
-section[data-testid="stMain"] {
+[data-testid="stMain"] {
     scroll-behavior: smooth !important;
 }
 

@@ -92,7 +92,7 @@ SMOOTH_SCROLL_BRIDGE_HTML: str = """
 
     function getScroller() {
       const candidates = [
-        doc.querySelector('section[data-testid="stMain"]'),
+        doc.querySelector('[data-testid="stMain"]'),
         doc.querySelector('[data-testid="stAppViewContainer"]'),
         doc.scrollingElement,
         doc.documentElement
