@@ -164,6 +164,7 @@ def result_card_html(
     compact: bool = False,
     badge: tuple[str, str] | None = None,
     max_score: float | None = None,
+    index: int = 0,
 ) -> str:
     """Render a single ranked editorial index item from real engine output."""
     number = f"{int(doc['rank']):02d}"
@@ -178,6 +179,7 @@ def result_card_html(
     score_label = METHOD_META.get(method_key, {}).get("score_label", "SKOR")
 
     cls = "result-row compact" if compact else "result-row"
+    idx_attr = f' style="--i:{int(index)}"'
     badge_html = ""
     if badge:
         badge_text, badge_variant = badge
@@ -209,7 +211,7 @@ def result_card_html(
 
     if compact:
         return (
-            f'<article class="{cls}">'
+            f'<article class="{cls}"{idx_attr}>'
             f'<div class="result-top">'
             f'<div class="result-top-left"><span class="result-rank">{number}</span>{badge_html}</div>'
             f'<span class="result-id">{doc_id}</span>'
@@ -224,7 +226,7 @@ def result_card_html(
         )
 
     return (
-        f'<article class="{cls}">'
+        f'<article class="{cls}"{idx_attr}>'
         f'<div class="result-index-col">'
         f'<span class="result-rank-num">{number}</span>'
         f'<span class="result-id">{doc_id}</span>'
@@ -258,8 +260,9 @@ def render_results_list(
             compact=compact,
             badge=(badge_map or {}).get(str(doc.get("doc_id", ""))),
             max_score=max_score,
+            index=idx,
         )
-        for doc in results
+        for idx, doc in enumerate(results)
     ]
     return f'<div class="{list_cls}">{"".join(cards)}</div>'
 
@@ -292,9 +295,10 @@ def compute_comparison_stats(output: dict[str, list[dict[str, Any]]]) -> dict[st
 
 
 def render_metric_bars(df: pd.DataFrame, metric_col: str, label_col: str = "Label") -> str:
-    """Render editorial horizontal metric bars from actual CSV values."""
+    """Render editorial horizontal metric bars from actual CSV values with smooth sweep animation."""
     ordered = df.sort_values(metric_col, ascending=False).reset_index(drop=True)
     max_val = float(ordered[metric_col].max()) if not ordered.empty else 0.0
+    slug = "".join(ch for ch in metric_col.lower() if ch.isalnum()) or "metric"
     rows: list[str] = []
     for idx, row in ordered.iterrows():
         val = float(row[metric_col])
@@ -303,7 +307,7 @@ def render_metric_bars(df: pd.DataFrame, metric_col: str, label_col: str = "Labe
         fill_cls = "bar-fill bar-lead" if is_top else "bar-fill"
         rank_num = f"{idx + 1:02d}"
         rows.append(
-            f'<div class="bar-row">'
+            f'<div class="bar-row" style="--i:{idx}">'
             f'<span class="bar-rank">{rank_num}</span>'
             f'<span class="bar-label">{esc(row[label_col])}</span>'
             f'<div class="bar-track" role="img" aria-label="{esc(row[label_col])} {metric_col}: {val:.4f}">'
@@ -312,7 +316,7 @@ def render_metric_bars(df: pd.DataFrame, metric_col: str, label_col: str = "Labe
             f'<b class="bar-val">{val:.4f}</b>'
             f"</div>"
         )
-    return f'<div class="eval-bars">{"".join(rows)}</div>'
+    return f'<div class="eval-bars bars-{esc(slug)}">{"".join(rows)}</div>'
 
 
 def load_manifest_summary(manifest_path: Path) -> dict[str, Any]:

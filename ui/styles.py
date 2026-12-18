@@ -30,21 +30,83 @@ CSS = r"""
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    --t-fast: 180ms;
-    --t-med: 240ms;
+    --t-fast: 200ms;
+    --t-med: 300ms;
+    --t-page: 540ms;
 }
 
-/* ─── Motion Keyframes ────────────────────────────────────────────────────── */
-@keyframes fadeUp {
-    from {
+/* ─── Choreographed Motion System (Expo-Out, GPU-Composited) ──────────────── */
+@keyframes routeGlide {
+    0% {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translate3d(0, 14px, 0);
     }
-    to {
+    100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
+}
+
+@keyframes routeRevealSoft {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.992);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes progressSweepPencarian {
+    0% { transform: scaleX(0); opacity: 0.95; }
+    65% { transform: scaleX(0.96); opacity: 0.9; }
+    100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes progressSweepBandingkan {
+    0% { transform: scaleX(0); opacity: 0.95; }
+    65% { transform: scaleX(0.96); opacity: 0.9; }
+    100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes progressSweepEvaluasi {
+    0% { transform: scaleX(0); opacity: 0.95; }
+    65% { transform: scaleX(0.96); opacity: 0.9; }
+    100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes progressSweepMetodologi {
+    0% { transform: scaleX(0); opacity: 0.95; }
+    65% { transform: scaleX(0.96); opacity: 0.9; }
+    100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes barGrowMap {
+    0% { transform: scaleX(0); opacity: 0.4; }
+    100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes barGrowPrec {
+    0% { transform: scaleX(0); opacity: 0.4; }
+    100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes barGrowRec {
+    0% { transform: scaleX(0); opacity: 0.4; }
+    100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes barGrowMrr {
+    0% { transform: scaleX(0); opacity: 0.4; }
+    100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes dotPop {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
 }
 
 @keyframes signalFlow {
@@ -68,6 +130,78 @@ CSS = r"""
     50% {
         opacity: 1;
     }
+}
+
+/* Soften Streamlit's abrupt stale-element dimming during route transitions */
+[data-stale="true"],
+[data-testid="stElementContainer"][data-stale="true"] {
+    opacity: 0.84 !important;
+    transition: opacity 220ms var(--ease-expo) !important;
+}
+
+/* Top viewport copper hairline transition indicator on every route switch */
+.route-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2.5px;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    will-change: transform, opacity;
+}
+
+.route-progress.route-pencarian {
+    animation: progressSweepPencarian 620ms var(--ease-expo) forwards;
+}
+
+.route-progress.route-bandingkan {
+    animation: progressSweepBandingkan 620ms var(--ease-expo) forwards;
+}
+
+.route-progress.route-evaluasi {
+    animation: progressSweepEvaluasi 620ms var(--ease-expo) forwards;
+}
+
+.route-progress.route-metodologi {
+    animation: progressSweepMetodologi 620ms var(--ease-expo) forwards;
+}
+
+/* Keyed route stage containers: choreographed expo-out entrance per page switch */
+[class*="st-key-route_stage_"] > [data-testid="stElementContainer"],
+[class*="st-key-route_stage_"] > [data-testid="stLayoutWrapper"],
+[class*="st-key-route_stage_"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"],
+[class*="st-key-route_stage_"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"] {
+    animation: routeGlide var(--t-page) var(--ease-expo) backwards;
+}
+
+[class*="st-key-route_stage_"] > :nth-child(2),
+[class*="st-key-route_stage_"] > [data-testid="stVerticalBlock"] > :nth-child(2) {
+    animation-delay: 55ms;
+}
+
+[class*="st-key-route_stage_"] > :nth-child(3),
+[class*="st-key-route_stage_"] > [data-testid="stVerticalBlock"] > :nth-child(3) {
+    animation-delay: 110ms;
+}
+
+[class*="st-key-route_stage_"] > :nth-child(4),
+[class*="st-key-route_stage_"] > [data-testid="stVerticalBlock"] > :nth-child(4) {
+    animation-delay: 165ms;
+}
+
+[class*="st-key-route_stage_"] > :nth-child(5),
+[class*="st-key-route_stage_"] > [data-testid="stVerticalBlock"] > :nth-child(5) {
+    animation-delay: 215ms;
+}
+
+[class*="st-key-route_stage_"] > :nth-child(n+6),
+[class*="st-key-route_stage_"] > [data-testid="stVerticalBlock"] > :nth-child(n+6) {
+    animation-delay: 260ms;
 }
 
 /* ─── Base & Streamlit Chrome Cleanup ─────────────────────────────────────── */
@@ -246,6 +380,11 @@ select:focus-visible,
     display: inline-flex;
     align-items: center;
     cursor: pointer;
+    transition: transform 180ms var(--ease-expo), opacity 180ms ease;
+}
+
+[data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label:active {
+    transform: translateY(1px) scale(0.985);
 }
 
 [data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label::after {
@@ -258,7 +397,7 @@ select:focus-visible,
     background: var(--accent);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform var(--t-med) var(--ease-out);
+    transition: transform 320ms var(--ease-expo), background 200ms ease;
 }
 
 [data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label p {
@@ -266,7 +405,7 @@ select:focus-visible,
     font: 500 13.5px/1 var(--font-body) !important;
     letter-spacing: -0.005em;
     margin: 0 !important;
-    transition: color var(--t-fast) ease;
+    transition: color 220ms var(--ease-expo);
 }
 
 [data-testid="stHorizontalBlock"]:has(.nav-brand) [data-testid="stRadio"] div[role="radiogroup"] label:hover p {
@@ -300,7 +439,14 @@ select:focus-visible,
     gap: 36px;
     align-items: center;
     padding: 4px 0 16px;
-    animation: fadeUp 420ms var(--ease-out) both;
+}
+
+.hero-left {
+    animation: routeGlide 540ms var(--ease-expo) backwards;
+}
+
+.hero-right {
+    animation: routeRevealSoft 620ms var(--ease-expo) 90ms backwards;
 }
 
 .eyebrow {
@@ -467,14 +613,14 @@ select:focus-visible,
     border-bottom: 1px solid var(--border);
     background: var(--surface);
     margin: 0 0 16px;
-    animation: fadeUp 460ms var(--ease-out) 60ms both;
 }
 
 .metric-cell {
     padding: 12px 16px;
     border-right: 1px solid var(--border);
     position: relative;
-    transition: background var(--t-fast) ease;
+    transition: background var(--t-fast) var(--ease-expo);
+    animation: routeGlide 480ms var(--ease-expo) calc(80ms + var(--i, 0) * 45ms) backwards;
 }
 
 .metric-cell::before {
@@ -685,7 +831,12 @@ select:focus-visible,
     align-items: center;
     gap: 7px;
     cursor: pointer;
-    transition: background var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
+    transition: background 240ms var(--ease-expo), border-color 240ms var(--ease-expo), color 240ms var(--ease-expo), transform 180ms var(--ease-expo);
+}
+
+[data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label:active,
+[data-testid="stElementContainer"]:has(.eval-switcher-wrap) + [data-testid="stElementContainer"] [data-testid="stRadio"] div[role="radiogroup"] label:active {
+    transform: scale(0.98);
 }
 
 [data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label p,
@@ -725,6 +876,7 @@ select:focus-visible,
     border-radius: 50%;
     background: var(--accent);
     flex-shrink: 0;
+    animation: dotPop 240ms var(--ease-expo) backwards;
 }
 
 [data-testid="stForm"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) p,
@@ -781,7 +933,12 @@ select:focus-visible,
     background: var(--accent-tint) !important;
     border-color: var(--accent) !important;
     color: var(--accent) !important;
-    transform: translateY(-1px);
+    transform: translateY(-1.5px);
+}
+
+.stButton button:active,
+.stFormSubmitButton button:active {
+    transform: translateY(0) scale(0.985) !important;
 }
 
 .stButton button p,
@@ -950,7 +1107,8 @@ select:focus-visible,
     border-bottom: 1px solid var(--border);
     padding: 22px 16px 22px 12px;
     margin: 0;
-    transition: background var(--t-fast) ease, box-shadow var(--t-fast) ease;
+    transition: background 240ms var(--ease-expo), box-shadow 240ms var(--ease-expo);
+    animation: routeGlide 480ms var(--ease-expo) calc(min(var(--i, 0), 8) * 45ms) backwards;
 }
 
 .result-row:hover {
@@ -1316,6 +1474,7 @@ select:focus-visible,
     gap: 14px;
     padding: 13px 0;
     border-bottom: 1px solid var(--bg);
+    animation: routeGlide 420ms var(--ease-expo) calc(var(--i, 0) * 55ms) backwards;
 }
 
 .bar-row:last-child {
@@ -1349,7 +1508,20 @@ select:focus-visible,
     height: 100%;
     background: var(--dark-bg);
     border-radius: 3px;
-    transition: width 320ms var(--ease-out);
+    transform-origin: left center;
+    animation: barGrowMap 640ms var(--ease-expo) calc(90ms + var(--i, 0) * 60ms) backwards;
+}
+
+.bars-precision5 .bar-fill {
+    animation-name: barGrowPrec;
+}
+
+.bars-recall5 .bar-fill {
+    animation-name: barGrowRec;
+}
+
+.bars-mrr5 .bar-fill {
+    animation-name: barGrowMrr;
 }
 
 .bar-fill.bar-lead {
@@ -1426,7 +1598,8 @@ select:focus-visible,
     background: var(--surface);
     border-radius: 5px;
     padding: 15px 15px 16px;
-    transition: border-color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
+    transition: border-color 220ms var(--ease-expo), transform 220ms var(--ease-expo);
+    animation: routeGlide 460ms var(--ease-expo) calc(60ms + var(--i, 0) * 50ms) backwards;
 }
 
 .pipe-node:hover {
@@ -1472,6 +1645,7 @@ select:focus-visible,
     border-bottom: 1px solid var(--bg);
     padding: 20px 0;
     align-items: start;
+    animation: routeGlide 480ms var(--ease-expo) calc(80ms + var(--i, 0) * 45ms) backwards;
 }
 
 .method-row:last-child {
@@ -1509,6 +1683,13 @@ select:focus-visible,
     border: 1px solid var(--border);
     border-radius: 5px;
     padding: 16px 16px 18px;
+    transition: border-color 220ms var(--ease-expo), transform 220ms var(--ease-expo);
+    animation: routeGlide 460ms var(--ease-expo) calc(80ms + var(--i, 0) * 50ms) backwards;
+}
+
+.matrix-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
 }
 
 .matrix-card span {
