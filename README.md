@@ -1,0 +1,75 @@
+# CYBERFIELD — Intelligence Search Lab
+
+Website demo Tugas 3 **Modern Information Retrieval**. UI editorial yang modern, clean dan responsif, memakai **kode penelitian asli** (BM25, TF-IDF + Cosine, Semantic Search dan Hybrid RRF).
+
+## Ringkasan
+
+| Komponen | Isi |
+|---|---|
+| Domain | Keamanan siber, Wikipedia Bahasa Indonesia |
+| Dokumen | 148 hasil crawling Tugas 1 |
+| Evaluasi | 15 query dan ground truth Tugas 2 |
+| Dense model | `paraphrase-multilingual-MiniLM-L12-v2` |
+| Embedding | 384 dimensi / 1.161 chunk, hasil Colab aktual |
+| Hybrid | Reciprocal Rank Fusion (RRF, k=60) |
+| UI | 4 bagian: Pencarian, Bandingkan, Evaluasi, Metodologi |
+
+## Cara menjalankan
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Buka `http://localhost:8501`. Saat pertama menguji Semantic Search atau Hybrid, model Sentence Transformers pretrained diunduh jika belum ada di komputer/Cloud. Embedding dokumen di `cache/` sudah dihitung; **tidak perlu training ulang**.
+
+## Struktur inti
+
+```text
+app.py                     # app Streamlit / frontend entrypoint
+ui/styles.py               # tampilan editorial, design tokens, CSS responsif (390/768/1440px)
+ui/components.py           # helper presentasi murni (HTML escaping, URL guard, overlap, bar metrik)
+src/                       # retrieval & model asli (jangan ubah untuk redesign)
+data/                      # dataset asli dan hasil preprocessing (148 dokumen)
+index/                     # inverted index dari Tugas 2
+cache/                     # embedding nyata (148×384, 1.161 chunk) + manifest model
+results/                   # hasil evaluasi aktual (summary_at5.csv, metrics_at5.csv)
+tests/                     # unit test backend (test_task3.py) & regresi UI/AppTest (test_ui_helpers.py)
+notebooks/                 # eksperimen Google Colab
+AGENTS.md                  # instruksi untuk coding agent
+SKILL.md                   # workflow Antigravity
+PROMPT_ANTIGRAVITY_CYBERFIELD.md
+DEPLOY.md                  # push GitHub & Streamlit Cloud
+```
+
+## Angka evaluasi
+Semua angka pada halaman Evaluasi diambil dari `results/summary_at5.csv` — tidak hardcode. Interpretasi memerlukan kehati-hatian karena label relevansi adalah penilaian berbasis topik, belum validasi multi-anotator.
+
+## Batasan
+- Repository tidak memuat bobot pretrained Sentence Transformers sehingga akses internet diperlukan saat model pertama kali diunduh di lingkungan baru.
+- Hasil retrieval dan evaluasi memiliki batasan korpus kecil (148 dokumen).
+- Skala skor BM25, cosine dan RRF berbeda; jangan membandingkan besaran skornya secara langsung.
+- Video panduan lama tidak sama dengan demonstrasi web aktual. Lakukan rekaman demo live setelah deploy.
+
+## Pengujian
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q tests
+python -m py_compile app.py ui/styles.py
+```
+
+`AGENTS.md` mendefinisikan batas perubahan sumber penelitian; `SKILL.md` dan prompt membantu Antigravity memoles desain tanpa mengubah perhitungan model.
+
+## Deployment
+Lihat [DEPLOY.md](DEPLOY.md). Target GitHub yang direncanakan adalah `tsabitaarni155-cell`, tetapi tidak ada push atau deployment publik yang dilakukan hanya dengan membuat paket ini.
+
+## Referensi visual (inspirasi, bukan salinan)
+- https://www.copyhaste.app/
+- https://www.identia.com/
+
+Seluruh elemen UI dan copy Cyberfield disusun secara independen.
+
+## Preview dan status pengujian
+- `docs/UI_PREVIEW.html` adalah contoh **visual statis** (tanpa fungsi pencarian). Buka untuk memeriksa arah desain sebelum menjalankan Streamlit.
+- `TEST_REPORT.md` menjelaskan pengujian yang sudah berjalan dan keterbatasan pengujian frontend di lingkungan offline.

@@ -1,0 +1,289 @@
+query_id,query,method,rank,doc_id,title,score,relevant,url
+Q01,keamanan jaringan,bm25,1,D12,Keamanan jaringan,2.0498373941959414,1,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q01,keamanan jaringan,bm25,2,D1,Keamanan komputer,2.0070750453956787,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q01,keamanan jaringan,bm25,3,D51,Tembok api (komputasi),1.9165342189353827,1,https://id.wikipedia.org/wiki/Tembok_api_(komputasi)
+Q01,keamanan jaringan,bm25,4,D106,Sandi Feistel,1.853203571965982,0,https://id.wikipedia.org/wiki/Sandi_Feistel
+Q01,keamanan jaringan,bm25,5,D120,Remote Authentication Dial-In User Service,1.8479315045391194,0,https://id.wikipedia.org/wiki/Remote_Authentication_Dial-In_User_Service
+Q01,keamanan jaringan,tfidf,1,D12,Keamanan jaringan,0.3234526797798001,1,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q01,keamanan jaringan,tfidf,2,D1,Keamanan komputer,0.21441876003694976,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q01,keamanan jaringan,tfidf,3,D38,Pengawasan komputer dan jaringan,0.12319207995995693,0,https://id.wikipedia.org/wiki/Pengawasan_komputer_dan_jaringan
+Q01,keamanan jaringan,tfidf,4,D137,Pintu belakang (komputer),0.11106487297890565,0,https://id.wikipedia.org/wiki/Pintu_belakang_(komputer)
+Q01,keamanan jaringan,tfidf,5,D55,Honeypot,0.0718746904200507,0,https://id.wikipedia.org/wiki/Honeypot
+Q01,keamanan jaringan,semantic,1,D12,Keamanan jaringan,0.8135407567024231,1,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q01,keamanan jaringan,semantic,2,D1,Keamanan komputer,0.7539689540863037,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q01,keamanan jaringan,semantic,3,D11,Keamanan data-sentris,0.673576831817627,0,https://id.wikipedia.org/wiki/Keamanan_data-sentris
+Q01,keamanan jaringan,semantic,4,D45,Keamanan informasi,0.6519809365272522,0,https://id.wikipedia.org/wiki/Keamanan_informasi
+Q01,keamanan jaringan,semantic,5,D35,Serangan kegagalan layanan,0.6479856371879578,0,https://id.wikipedia.org/wiki/Serangan_kegagalan_layanan
+Q01,keamanan jaringan,hybrid,1,D12,Keamanan jaringan,0.03278688524590164,1,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q01,keamanan jaringan,hybrid,2,D1,Keamanan komputer,0.03225806451612903,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q01,keamanan jaringan,hybrid,3,D11,Keamanan data-sentris,0.02886002886002886,0,https://id.wikipedia.org/wiki/Keamanan_data-sentris
+Q01,keamanan jaringan,hybrid,4,D51,Tembok api (komputasi),0.028693528693528692,1,https://id.wikipedia.org/wiki/Tembok_api_(komputasi)
+Q01,keamanan jaringan,hybrid,5,D120,Remote Authentication Dial-In User Service,0.02854251012145749,0,https://id.wikipedia.org/wiki/Remote_Authentication_Dial-In_User_Service
+Q02,serangan kegagalan layanan,bm25,1,D34,Penyesatan (ilmu komputer),5.07173428252419,0,https://id.wikipedia.org/wiki/Penyesatan_(ilmu_komputer)
+Q02,serangan kegagalan layanan,bm25,2,D35,Serangan kegagalan layanan,4.377927008119889,1,https://id.wikipedia.org/wiki/Serangan_kegagalan_layanan
+Q02,serangan kegagalan layanan,bm25,3,D15,Pembelajaran mesin adversarial,4.231281073737133,0,https://id.wikipedia.org/wiki/Pembelajaran_mesin_adversarial
+Q02,serangan kegagalan layanan,bm25,4,D141,Virus komputer,4.067635613445223,0,https://id.wikipedia.org/wiki/Virus_komputer
+Q02,serangan kegagalan layanan,bm25,5,D126,Privasi mesin pencari,3.653097896924123,0,https://id.wikipedia.org/wiki/Privasi_mesin_pencari
+Q02,serangan kegagalan layanan,tfidf,1,D35,Serangan kegagalan layanan,0.13802297805468436,1,https://id.wikipedia.org/wiki/Serangan_kegagalan_layanan
+Q02,serangan kegagalan layanan,tfidf,2,D59,Serangan Sybil,0.05739759735997208,0,https://id.wikipedia.org/wiki/Serangan_Sybil
+Q02,serangan kegagalan layanan,tfidf,3,D23,Serangan dunia maya,0.05452352095925445,0,https://id.wikipedia.org/wiki/Serangan_dunia_maya
+Q02,serangan kegagalan layanan,tfidf,4,D77,Pesan spam,0.05183843274292976,0,https://id.wikipedia.org/wiki/Pesan_spam
+Q02,serangan kegagalan layanan,tfidf,5,D129,Layanan verifikasi identitas,0.05010049858288517,0,https://id.wikipedia.org/wiki/Layanan_verifikasi_identitas
+Q02,serangan kegagalan layanan,semantic,1,D35,Serangan kegagalan layanan,0.6260918378829956,1,https://id.wikipedia.org/wiki/Serangan_kegagalan_layanan
+Q02,serangan kegagalan layanan,semantic,2,D41,CVE-2022-30190,0.526157021522522,0,https://id.wikipedia.org/wiki/CVE-2022-30190
+Q02,serangan kegagalan layanan,semantic,3,D59,Serangan Sybil,0.5176435708999634,0,https://id.wikipedia.org/wiki/Serangan_Sybil
+Q02,serangan kegagalan layanan,semantic,4,D23,Serangan dunia maya,0.5173704624176025,0,https://id.wikipedia.org/wiki/Serangan_dunia_maya
+Q02,serangan kegagalan layanan,semantic,5,D34,Penyesatan (ilmu komputer),0.48041027784347534,0,https://id.wikipedia.org/wiki/Penyesatan_(ilmu_komputer)
+Q02,serangan kegagalan layanan,hybrid,1,D35,Serangan kegagalan layanan,0.03252247488101534,1,https://id.wikipedia.org/wiki/Serangan_kegagalan_layanan
+Q02,serangan kegagalan layanan,hybrid,2,D34,Penyesatan (ilmu komputer),0.03177805800756621,0,https://id.wikipedia.org/wiki/Penyesatan_(ilmu_komputer)
+Q02,serangan kegagalan layanan,hybrid,3,D28,Undang-Undang Ketahanan Operasional Digital,0.030303030303030304,0,https://id.wikipedia.org/wiki/Undang-Undang_Ketahanan_Operasional_Digital
+Q02,serangan kegagalan layanan,hybrid,4,D59,Serangan Sybil,0.029957522915269395,0,https://id.wikipedia.org/wiki/Serangan_Sybil
+Q02,serangan kegagalan layanan,hybrid,5,D41,CVE-2022-30190,0.029827662395050816,0,https://id.wikipedia.org/wiki/CVE-2022-30190
+Q03,kriptografi kunci publik,bm25,1,D97,Kriptografi kunci publik,8.241253372371593,1,https://id.wikipedia.org/wiki/Kriptografi_kunci_publik
+Q03,kriptografi kunci publik,bm25,2,D99,Kunci (kriptografi),7.730327677332673,1,https://id.wikipedia.org/wiki/Kunci_(kriptografi)
+Q03,kriptografi kunci publik,bm25,3,D82,Kriptografi,7.633133448434219,1,https://id.wikipedia.org/wiki/Kriptografi
+Q03,kriptografi kunci publik,bm25,4,D95,Infrastruktur kunci publik,6.934358318105536,1,https://id.wikipedia.org/wiki/Infrastruktur_kunci_publik
+Q03,kriptografi kunci publik,bm25,5,D104,Protokol kriptografi,6.82686852327627,0,https://id.wikipedia.org/wiki/Protokol_kriptografi
+Q03,kriptografi kunci publik,tfidf,1,D97,Kriptografi kunci publik,0.6481700340749608,1,https://id.wikipedia.org/wiki/Kriptografi_kunci_publik
+Q03,kriptografi kunci publik,tfidf,2,D99,Kunci (kriptografi),0.4837141326547358,1,https://id.wikipedia.org/wiki/Kunci_(kriptografi)
+Q03,kriptografi kunci publik,tfidf,3,D82,Kriptografi,0.3907375263708521,1,https://id.wikipedia.org/wiki/Kriptografi
+Q03,kriptografi kunci publik,tfidf,4,D113,Ukuran kunci,0.31651004123903786,0,https://id.wikipedia.org/wiki/Ukuran_kunci
+Q03,kriptografi kunci publik,tfidf,5,D83,Analisis kriptografi,0.3066136107276698,0,https://id.wikipedia.org/wiki/Analisis_kriptografi
+Q03,kriptografi kunci publik,semantic,1,D97,Kriptografi kunci publik,0.8690624237060547,1,https://id.wikipedia.org/wiki/Kriptografi_kunci_publik
+Q03,kriptografi kunci publik,semantic,2,D91,Enkripsi,0.8038685321807861,0,https://id.wikipedia.org/wiki/Enkripsi
+Q03,kriptografi kunci publik,semantic,3,D104,Protokol kriptografi,0.7988666296005249,0,https://id.wikipedia.org/wiki/Protokol_kriptografi
+Q03,kriptografi kunci publik,semantic,4,D82,Kriptografi,0.7962364554405212,1,https://id.wikipedia.org/wiki/Kriptografi
+Q03,kriptografi kunci publik,semantic,5,D99,Kunci (kriptografi),0.7944066524505615,1,https://id.wikipedia.org/wiki/Kunci_(kriptografi)
+Q03,kriptografi kunci publik,hybrid,1,D97,Kriptografi kunci publik,0.03278688524590164,1,https://id.wikipedia.org/wiki/Kriptografi_kunci_publik
+Q03,kriptografi kunci publik,hybrid,2,D99,Kunci (kriptografi),0.0315136476426799,1,https://id.wikipedia.org/wiki/Kunci_(kriptografi)
+Q03,kriptografi kunci publik,hybrid,3,D82,Kriptografi,0.03149801587301587,1,https://id.wikipedia.org/wiki/Kriptografi
+Q03,kriptografi kunci publik,hybrid,4,D91,Enkripsi,0.03128054740957967,0,https://id.wikipedia.org/wiki/Enkripsi
+Q03,kriptografi kunci publik,hybrid,5,D104,Protokol kriptografi,0.03125763125763126,0,https://id.wikipedia.org/wiki/Protokol_kriptografi
+Q04,autentikasi dua faktor,bm25,1,D114,Autentikasi dua faktor,10.734245839796458,1,https://id.wikipedia.org/wiki/Autentikasi_dua_faktor
+Q04,autentikasi dua faktor,bm25,2,D118,Log masuk,6.591215737980887,0,https://id.wikipedia.org/wiki/Log_masuk
+Q04,autentikasi dua faktor,bm25,3,D40,WebAuthn,6.5643451474896075,1,https://id.wikipedia.org/wiki/WebAuthn
+Q04,autentikasi dua faktor,bm25,4,D12,Keamanan jaringan,5.426157827167961,0,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q04,autentikasi dua faktor,bm25,5,D115,Kata sandi,5.095149764491451,0,https://id.wikipedia.org/wiki/Kata_sandi
+Q04,autentikasi dua faktor,tfidf,1,D114,Autentikasi dua faktor,0.5992477770124163,1,https://id.wikipedia.org/wiki/Autentikasi_dua_faktor
+Q04,autentikasi dua faktor,tfidf,2,D12,Keamanan jaringan,0.10679057956893154,0,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q04,autentikasi dua faktor,tfidf,3,D118,Log masuk,0.0894667036062596,0,https://id.wikipedia.org/wiki/Log_masuk
+Q04,autentikasi dua faktor,tfidf,4,D84,Autentikasi Pesan Navigasi Layanan Terbuka Galileo,0.08735503813415045,0,https://id.wikipedia.org/wiki/Autentikasi_Pesan_Navigasi_Layanan_Terbuka_Galileo
+Q04,autentikasi dua faktor,tfidf,5,D56,Kerberos (protokol),0.06867235922054883,0,https://id.wikipedia.org/wiki/Kerberos_(protokol)
+Q04,autentikasi dua faktor,semantic,1,D114,Autentikasi dua faktor,0.5252339839935303,1,https://id.wikipedia.org/wiki/Autentikasi_dua_faktor
+Q04,autentikasi dua faktor,semantic,2,D129,Layanan verifikasi identitas,0.4457961618900299,0,https://id.wikipedia.org/wiki/Layanan_verifikasi_identitas
+Q04,autentikasi dua faktor,semantic,3,D52,Validasi data,0.4424457252025604,0,https://id.wikipedia.org/wiki/Validasi_data
+Q04,autentikasi dua faktor,semantic,4,D40,WebAuthn,0.4105050563812256,1,https://id.wikipedia.org/wiki/WebAuthn
+Q04,autentikasi dua faktor,semantic,5,D82,Kriptografi,0.3901990056037903,0,https://id.wikipedia.org/wiki/Kriptografi
+Q04,autentikasi dua faktor,hybrid,1,D114,Autentikasi dua faktor,0.03278688524590164,1,https://id.wikipedia.org/wiki/Autentikasi_dua_faktor
+Q04,autentikasi dua faktor,hybrid,2,D40,WebAuthn,0.03149801587301587,1,https://id.wikipedia.org/wiki/WebAuthn
+Q04,autentikasi dua faktor,hybrid,3,D82,Kriptografi,0.030309988518943745,0,https://id.wikipedia.org/wiki/Kriptografi
+Q04,autentikasi dua faktor,hybrid,4,D47,Kebocoran data,0.029211087420042643,0,https://id.wikipedia.org/wiki/Kebocoran_data
+Q04,autentikasi dua faktor,hybrid,5,D115,Kata sandi,0.027884615384615386,0,https://id.wikipedia.org/wiki/Kata_sandi
+Q05,malware ransomware,bm25,1,D67,LockBit,8.1225131679895,1,https://id.wikipedia.org/wiki/LockBit
+Q05,malware ransomware,bm25,2,D148,Serangan dunia maya di Indonesia,5.968873037691222,0,https://id.wikipedia.org/wiki/Serangan_dunia_maya_di_Indonesia
+Q05,malware ransomware,bm25,3,D74,Penyaruan surel,5.615970471108744,0,https://id.wikipedia.org/wiki/Penyaruan_surel
+Q05,malware ransomware,bm25,4,D62,CVE-2021-22005,4.0402868904520695,0,https://id.wikipedia.org/wiki/CVE-2021-22005
+Q05,malware ransomware,bm25,5,D68,Malwer,3.8659531668654474,1,https://id.wikipedia.org/wiki/Malwer
+Q05,malware ransomware,tfidf,1,D68,Malwer,0.21858877500740215,1,https://id.wikipedia.org/wiki/Malwer
+Q05,malware ransomware,tfidf,2,D67,LockBit,0.172828178171884,1,https://id.wikipedia.org/wiki/LockBit
+Q05,malware ransomware,tfidf,3,D142,Wabbit,0.058759745272769906,0,https://id.wikipedia.org/wiki/Wabbit
+Q05,malware ransomware,tfidf,4,D148,Serangan dunia maya di Indonesia,0.0552287307846817,0,https://id.wikipedia.org/wiki/Serangan_dunia_maya_di_Indonesia
+Q05,malware ransomware,tfidf,5,D62,CVE-2021-22005,0.04071061323797785,0,https://id.wikipedia.org/wiki/CVE-2021-22005
+Q05,malware ransomware,semantic,1,D67,LockBit,0.7873908281326294,1,https://id.wikipedia.org/wiki/LockBit
+Q05,malware ransomware,semantic,2,D68,Malwer,0.7615128755569458,1,https://id.wikipedia.org/wiki/Malwer
+Q05,malware ransomware,semantic,3,D143,Peretas Etis Bersertifikat,0.6553261876106262,0,https://id.wikipedia.org/wiki/Peretas_Etis_Bersertifikat
+Q05,malware ransomware,semantic,4,D133,Cacing komputer,0.6548787355422974,1,https://id.wikipedia.org/wiki/Cacing_komputer
+Q05,malware ransomware,semantic,5,D53,Virus dokumen,0.6479257345199585,0,https://id.wikipedia.org/wiki/Virus_dokumen
+Q05,malware ransomware,hybrid,1,D67,LockBit,0.03278688524590164,1,https://id.wikipedia.org/wiki/LockBit
+Q05,malware ransomware,hybrid,2,D68,Malwer,0.0315136476426799,1,https://id.wikipedia.org/wiki/Malwer
+Q05,malware ransomware,hybrid,3,D62,CVE-2021-22005,0.029910714285714284,0,https://id.wikipedia.org/wiki/CVE-2021-22005
+Q05,malware ransomware,hybrid,4,D53,Virus dokumen,0.02967032967032967,0,https://id.wikipedia.org/wiki/Virus_dokumen
+Q05,malware ransomware,hybrid,5,D1,Keamanan komputer,0.027598020555767037,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q06,enkripsi ujung ke ujung,bm25,1,D93,Enkripsi ujung ke ujung,10.243391934662274,1,https://id.wikipedia.org/wiki/Enkripsi_ujung_ke_ujung
+Q06,enkripsi ujung ke ujung,bm25,2,D112,Tokenisasi (keamanan data),7.097606105373759,0,https://id.wikipedia.org/wiki/Tokenisasi_(keamanan_data)
+Q06,enkripsi ujung ke ujung,bm25,3,D9,Perekam ketikan,5.286464634815795,0,https://id.wikipedia.org/wiki/Perekam_ketikan
+Q06,enkripsi ujung ke ujung,bm25,4,D90,Mesin Enigma,4.343573702009755,0,https://id.wikipedia.org/wiki/Mesin_Enigma
+Q06,enkripsi ujung ke ujung,bm25,5,D99,Kunci (kriptografi),2.9278644724475678,0,https://id.wikipedia.org/wiki/Kunci_(kriptografi)
+Q06,enkripsi ujung ke ujung,tfidf,1,D93,Enkripsi ujung ke ujung,0.7494020315199481,1,https://id.wikipedia.org/wiki/Enkripsi_ujung_ke_ujung
+Q06,enkripsi ujung ke ujung,tfidf,2,D112,Tokenisasi (keamanan data),0.0592992149898888,0,https://id.wikipedia.org/wiki/Tokenisasi_(keamanan_data)
+Q06,enkripsi ujung ke ujung,tfidf,3,D99,Kunci (kriptografi),0.049494082584383696,0,https://id.wikipedia.org/wiki/Kunci_(kriptografi)
+Q06,enkripsi ujung ke ujung,tfidf,4,D91,Enkripsi,0.04501646169255084,1,https://id.wikipedia.org/wiki/Enkripsi
+Q06,enkripsi ujung ke ujung,tfidf,5,D95,Infrastruktur kunci publik,0.031185159272553834,0,https://id.wikipedia.org/wiki/Infrastruktur_kunci_publik
+Q06,enkripsi ujung ke ujung,semantic,1,D93,Enkripsi ujung ke ujung,0.8552350401878357,1,https://id.wikipedia.org/wiki/Enkripsi_ujung_ke_ujung
+Q06,enkripsi ujung ke ujung,semantic,2,D91,Enkripsi,0.823958158493042,1,https://id.wikipedia.org/wiki/Enkripsi
+Q06,enkripsi ujung ke ujung,semantic,3,D99,Kunci (kriptografi),0.7686642408370972,0,https://id.wikipedia.org/wiki/Kunci_(kriptografi)
+Q06,enkripsi ujung ke ujung,semantic,4,D82,Kriptografi,0.7406280040740967,1,https://id.wikipedia.org/wiki/Kriptografi
+Q06,enkripsi ujung ke ujung,semantic,5,D97,Kriptografi kunci publik,0.7213610410690308,0,https://id.wikipedia.org/wiki/Kriptografi_kunci_publik
+Q06,enkripsi ujung ke ujung,hybrid,1,D93,Enkripsi ujung ke ujung,0.03278688524590164,1,https://id.wikipedia.org/wiki/Enkripsi_ujung_ke_ujung
+Q06,enkripsi ujung ke ujung,hybrid,2,D91,Enkripsi,0.03128054740957967,1,https://id.wikipedia.org/wiki/Enkripsi
+Q06,enkripsi ujung ke ujung,hybrid,3,D99,Kunci (kriptografi),0.03125763125763126,0,https://id.wikipedia.org/wiki/Kunci_(kriptografi)
+Q06,enkripsi ujung ke ujung,hybrid,4,D82,Kriptografi,0.029709507042253523,1,https://id.wikipedia.org/wiki/Kriptografi
+Q06,enkripsi ujung ke ujung,hybrid,5,D92,Enkripsi basis data,0.029411764705882353,0,https://id.wikipedia.org/wiki/Enkripsi_basis_data
+Q07,injeksi SQL,bm25,1,D32,Injeksi SQL,14.917940043652262,1,https://id.wikipedia.org/wiki/Injeksi_SQL
+Q07,injeksi SQL,bm25,2,D148,Serangan dunia maya di Indonesia,8.500091850681848,0,https://id.wikipedia.org/wiki/Serangan_dunia_maya_di_Indonesia
+Q07,injeksi SQL,bm25,3,D147,Ping Kematian,3.819216153791899,0,https://id.wikipedia.org/wiki/Ping_Kematian
+Q07,injeksi SQL,tfidf,1,D32,Injeksi SQL,0.5097058370751567,1,https://id.wikipedia.org/wiki/Injeksi_SQL
+Q07,injeksi SQL,tfidf,2,D148,Serangan dunia maya di Indonesia,0.06754686688913515,0,https://id.wikipedia.org/wiki/Serangan_dunia_maya_di_Indonesia
+Q07,injeksi SQL,tfidf,3,D147,Ping Kematian,0.017686216158161332,0,https://id.wikipedia.org/wiki/Ping_Kematian
+Q07,injeksi SQL,semantic,1,D32,Injeksi SQL,0.7652209401130676,1,https://id.wikipedia.org/wiki/Injeksi_SQL
+Q07,injeksi SQL,semantic,2,D52,Validasi data,0.4328978359699249,0,https://id.wikipedia.org/wiki/Validasi_data
+Q07,injeksi SQL,semantic,3,D129,Layanan verifikasi identitas,0.35572344064712524,0,https://id.wikipedia.org/wiki/Layanan_verifikasi_identitas
+Q07,injeksi SQL,semantic,4,D6,CAPTCHA,0.3376331925392151,0,https://id.wikipedia.org/wiki/CAPTCHA
+Q07,injeksi SQL,semantic,5,D30,Luapan penyangga,0.3328930735588074,0,https://id.wikipedia.org/wiki/Luapan_penyangga
+Q07,injeksi SQL,hybrid,1,D32,Injeksi SQL,0.03278688524590164,1,https://id.wikipedia.org/wiki/Injeksi_SQL
+Q07,injeksi SQL,hybrid,2,D147,Ping Kematian,0.028693528693528692,0,https://id.wikipedia.org/wiki/Ping_Kematian
+Q07,injeksi SQL,hybrid,3,D148,Serangan dunia maya di Indonesia,0.021747009786154403,0,https://id.wikipedia.org/wiki/Serangan_dunia_maya_di_Indonesia
+Q07,injeksi SQL,hybrid,4,D52,Validasi data,0.016129032258064516,0,https://id.wikipedia.org/wiki/Validasi_data
+Q07,injeksi SQL,hybrid,5,D129,Layanan verifikasi identitas,0.015873015873015872,0,https://id.wikipedia.org/wiki/Layanan_verifikasi_identitas
+Q08,deteksi intrusi,bm25,1,D25,Sistem deteksi intrusi,8.978439147724515,1,https://id.wikipedia.org/wiki/Sistem_deteksi_intrusi
+Q08,deteksi intrusi,bm25,2,D12,Keamanan jaringan,7.796007788439551,0,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q08,deteksi intrusi,bm25,3,D11,Keamanan data-sentris,6.924412987822576,0,https://id.wikipedia.org/wiki/Keamanan_data-sentris
+Q08,deteksi intrusi,bm25,4,D1,Keamanan komputer,5.871383342979218,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q08,deteksi intrusi,bm25,5,D43,Deteksi anomali,3.1974176627926667,1,https://id.wikipedia.org/wiki/Deteksi_anomali
+Q08,deteksi intrusi,tfidf,1,D25,Sistem deteksi intrusi,0.17634465721919595,1,https://id.wikipedia.org/wiki/Sistem_deteksi_intrusi
+Q08,deteksi intrusi,tfidf,2,D12,Keamanan jaringan,0.14927450965911485,0,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q08,deteksi intrusi,tfidf,3,D43,Deteksi anomali,0.108050675623297,1,https://id.wikipedia.org/wiki/Deteksi_anomali
+Q08,deteksi intrusi,tfidf,4,D11,Keamanan data-sentris,0.10749329189540918,0,https://id.wikipedia.org/wiki/Keamanan_data-sentris
+Q08,deteksi intrusi,tfidf,5,D1,Keamanan komputer,0.0846646713533343,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q08,deteksi intrusi,semantic,1,D25,Sistem deteksi intrusi,0.6767962574958801,1,https://id.wikipedia.org/wiki/Sistem_deteksi_intrusi
+Q08,deteksi intrusi,semantic,2,D59,Serangan Sybil,0.6060389876365662,0,https://id.wikipedia.org/wiki/Serangan_Sybil
+Q08,deteksi intrusi,semantic,3,D143,Peretas Etis Bersertifikat,0.5998614430427551,0,https://id.wikipedia.org/wiki/Peretas_Etis_Bersertifikat
+Q08,deteksi intrusi,semantic,4,D12,Keamanan jaringan,0.589070737361908,0,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q08,deteksi intrusi,semantic,5,D1,Keamanan komputer,0.5885354280471802,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q08,deteksi intrusi,hybrid,1,D25,Sistem deteksi intrusi,0.03278688524590164,1,https://id.wikipedia.org/wiki/Sistem_deteksi_intrusi
+Q08,deteksi intrusi,hybrid,2,D12,Keamanan jaringan,0.031754032258064516,0,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q08,deteksi intrusi,hybrid,3,D1,Keamanan komputer,0.031009615384615385,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q08,deteksi intrusi,hybrid,4,D137,Pintu belakang (komputer),0.02803921568627451,0,https://id.wikipedia.org/wiki/Pintu_belakang_(komputer)
+Q08,deteksi intrusi,hybrid,5,D11,Keamanan data-sentris,0.02792120864410021,0,https://id.wikipedia.org/wiki/Keamanan_data-sentris
+Q09,perlindungan data pribadi,bm25,1,D19,Perlindungan data,5.9228248639803756,1,https://id.wikipedia.org/wiki/Perlindungan_data
+Q09,perlindungan data pribadi,bm25,2,D42,Data pribadi,5.855467613211639,1,https://id.wikipedia.org/wiki/Data_pribadi
+Q09,perlindungan data pribadi,bm25,3,D44,Doksing,4.963196556482413,0,https://id.wikipedia.org/wiki/Doksing
+Q09,perlindungan data pribadi,bm25,4,D126,Privasi mesin pencari,4.8488087335670915,0,https://id.wikipedia.org/wiki/Privasi_mesin_pencari
+Q09,perlindungan data pribadi,bm25,5,D112,Tokenisasi (keamanan data),4.5302487996918765,0,https://id.wikipedia.org/wiki/Tokenisasi_(keamanan_data)
+Q09,perlindungan data pribadi,tfidf,1,D19,Perlindungan data,0.3793459783950299,1,https://id.wikipedia.org/wiki/Perlindungan_data
+Q09,perlindungan data pribadi,tfidf,2,D42,Data pribadi,0.3206873713010383,1,https://id.wikipedia.org/wiki/Data_pribadi
+Q09,perlindungan data pribadi,tfidf,3,D47,Kebocoran data,0.09494561136225473,1,https://id.wikipedia.org/wiki/Kebocoran_data
+Q09,perlindungan data pribadi,tfidf,4,D13,Keamanan komputasi awan,0.07753000055228988,0,https://id.wikipedia.org/wiki/Keamanan_komputasi_awan
+Q09,perlindungan data pribadi,tfidf,5,D44,Doksing,0.07665846233931978,0,https://id.wikipedia.org/wiki/Doksing
+Q09,perlindungan data pribadi,semantic,1,D19,Perlindungan data,0.7899601459503174,1,https://id.wikipedia.org/wiki/Perlindungan_data
+Q09,perlindungan data pribadi,semantic,2,D11,Keamanan data-sentris,0.7623664140701294,1,https://id.wikipedia.org/wiki/Keamanan_data-sentris
+Q09,perlindungan data pribadi,semantic,3,D42,Data pribadi,0.7401638031005859,1,https://id.wikipedia.org/wiki/Data_pribadi
+Q09,perlindungan data pribadi,semantic,4,D45,Keamanan informasi,0.6970572471618652,0,https://id.wikipedia.org/wiki/Keamanan_informasi
+Q09,perlindungan data pribadi,semantic,5,D47,Kebocoran data,0.684837818145752,1,https://id.wikipedia.org/wiki/Kebocoran_data
+Q09,perlindungan data pribadi,hybrid,1,D19,Perlindungan data,0.03278688524590164,1,https://id.wikipedia.org/wiki/Perlindungan_data
+Q09,perlindungan data pribadi,hybrid,2,D42,Data pribadi,0.03200204813108039,1,https://id.wikipedia.org/wiki/Data_pribadi
+Q09,perlindungan data pribadi,hybrid,3,D126,Privasi mesin pencari,0.03055037313432836,0,https://id.wikipedia.org/wiki/Privasi_mesin_pencari
+Q09,perlindungan data pribadi,hybrid,4,D47,Kebocoran data,0.030309988518943745,1,https://id.wikipedia.org/wiki/Kebocoran_data
+Q09,perlindungan data pribadi,hybrid,5,D13,Keamanan komputasi awan,0.029857397504456328,0,https://id.wikipedia.org/wiki/Keamanan_komputasi_awan
+Q10,audit keamanan komputer,bm25,1,D4,Audit keamanan komputer,6.986035226921111,1,https://id.wikipedia.org/wiki/Audit_keamanan_komputer
+Q10,audit keamanan komputer,bm25,2,D45,Keamanan informasi,5.122454843627261,1,https://id.wikipedia.org/wiki/Keamanan_informasi
+Q10,audit keamanan komputer,bm25,3,D12,Keamanan jaringan,4.473538685526959,0,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q10,audit keamanan komputer,bm25,4,D112,Tokenisasi (keamanan data),4.35767829856764,0,https://id.wikipedia.org/wiki/Tokenisasi_(keamanan_data)
+Q10,audit keamanan komputer,bm25,5,D104,Protokol kriptografi,4.185340142897379,0,https://id.wikipedia.org/wiki/Protokol_kriptografi
+Q10,audit keamanan komputer,tfidf,1,D4,Audit keamanan komputer,0.5027595841127853,1,https://id.wikipedia.org/wiki/Audit_keamanan_komputer
+Q10,audit keamanan komputer,tfidf,2,D45,Keamanan informasi,0.09215174523221512,1,https://id.wikipedia.org/wiki/Keamanan_informasi
+Q10,audit keamanan komputer,tfidf,3,D12,Keamanan jaringan,0.061091261419462854,0,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q10,audit keamanan komputer,tfidf,4,D1,Keamanan komputer,0.058279305862003944,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q10,audit keamanan komputer,tfidf,5,D112,Tokenisasi (keamanan data),0.0422405925745482,0,https://id.wikipedia.org/wiki/Tokenisasi_(keamanan_data)
+Q10,audit keamanan komputer,semantic,1,D4,Audit keamanan komputer,0.8614274859428406,1,https://id.wikipedia.org/wiki/Audit_keamanan_komputer
+Q10,audit keamanan komputer,semantic,2,D1,Keamanan komputer,0.7221090197563171,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q10,audit keamanan komputer,semantic,3,D45,Keamanan informasi,0.6685655117034912,1,https://id.wikipedia.org/wiki/Keamanan_informasi
+Q10,audit keamanan komputer,semantic,4,D143,Peretas Etis Bersertifikat,0.652930736541748,0,https://id.wikipedia.org/wiki/Peretas_Etis_Bersertifikat
+Q10,audit keamanan komputer,semantic,5,D46,Keamanan Sistem Konten Akses Tingkat Lanjut,0.6509489417076111,0,https://id.wikipedia.org/wiki/Keamanan_Sistem_Konten_Akses_Tingkat_Lanjut
+Q10,audit keamanan komputer,hybrid,1,D4,Audit keamanan komputer,0.03278688524590164,1,https://id.wikipedia.org/wiki/Audit_keamanan_komputer
+Q10,audit keamanan komputer,hybrid,2,D45,Keamanan informasi,0.03200204813108039,1,https://id.wikipedia.org/wiki/Keamanan_informasi
+Q10,audit keamanan komputer,hybrid,3,D143,Peretas Etis Bersertifikat,0.030776515151515152,0,https://id.wikipedia.org/wiki/Peretas_Etis_Bersertifikat
+Q10,audit keamanan komputer,hybrid,4,D1,Keamanan komputer,0.0304147465437788,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q10,audit keamanan komputer,hybrid,5,D12,Keamanan jaringan,0.03036576949620428,0,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q11,phishing surel,bm25,1,D74,Penyaruan surel,7.881386655345528,1,https://id.wikipedia.org/wiki/Penyaruan_surel
+Q11,phishing surel,bm25,2,D34,Penyesatan (ilmu komputer),5.59929216575459,0,https://id.wikipedia.org/wiki/Penyesatan_(ilmu_komputer)
+Q11,phishing surel,bm25,3,D17,Pengelabuan,5.097672971607447,1,https://id.wikipedia.org/wiki/Pengelabuan
+Q11,phishing surel,bm25,4,D126,Privasi mesin pencari,5.053510193647519,0,https://id.wikipedia.org/wiki/Privasi_mesin_pencari
+Q11,phishing surel,bm25,5,D54,Botnet,3.76644607013436,0,https://id.wikipedia.org/wiki/Botnet
+Q11,phishing surel,tfidf,1,D17,Pengelabuan,0.17260741124836396,1,https://id.wikipedia.org/wiki/Pengelabuan
+Q11,phishing surel,tfidf,2,D74,Penyaruan surel,0.10395864688165626,1,https://id.wikipedia.org/wiki/Penyaruan_surel
+Q11,phishing surel,tfidf,3,D54,Botnet,0.06576847485216286,0,https://id.wikipedia.org/wiki/Botnet
+Q11,phishing surel,tfidf,4,D34,Penyesatan (ilmu komputer),0.047119975429007296,0,https://id.wikipedia.org/wiki/Penyesatan_(ilmu_komputer)
+Q11,phishing surel,tfidf,5,D132,Berita bohong tentang virus komputer,0.04691351492313147,0,https://id.wikipedia.org/wiki/Berita_bohong_tentang_virus_komputer
+Q11,phishing surel,semantic,1,D17,Pengelabuan,0.7437814474105835,1,https://id.wikipedia.org/wiki/Pengelabuan
+Q11,phishing surel,semantic,2,D72,Penumpangan saltik,0.7331336736679077,0,https://id.wikipedia.org/wiki/Penumpangan_saltik
+Q11,phishing surel,semantic,3,D34,Penyesatan (ilmu komputer),0.6596271991729736,0,https://id.wikipedia.org/wiki/Penyesatan_(ilmu_komputer)
+Q11,phishing surel,semantic,4,D80,Spam,0.6588984727859497,0,https://id.wikipedia.org/wiki/Spam
+Q11,phishing surel,semantic,5,D74,Penyaruan surel,0.6368974447250366,1,https://id.wikipedia.org/wiki/Penyaruan_surel
+Q11,phishing surel,hybrid,1,D17,Pengelabuan,0.032266458495966696,1,https://id.wikipedia.org/wiki/Pengelabuan
+Q11,phishing surel,hybrid,2,D34,Penyesatan (ilmu komputer),0.03200204813108039,0,https://id.wikipedia.org/wiki/Penyesatan_(ilmu_komputer)
+Q11,phishing surel,hybrid,3,D74,Penyaruan surel,0.03177805800756621,1,https://id.wikipedia.org/wiki/Penyaruan_surel
+Q11,phishing surel,hybrid,4,D72,Penumpangan saltik,0.03021353930031804,0,https://id.wikipedia.org/wiki/Penumpangan_saltik
+Q11,phishing surel,hybrid,5,D80,Spam,0.027820121951219513,0,https://id.wikipedia.org/wiki/Spam
+Q12,botnet komputer zombi,bm25,1,D33,Komputer zombi,7.239205000802897,1,https://id.wikipedia.org/wiki/Komputer_zombi
+Q12,botnet komputer zombi,bm25,2,D54,Botnet,6.829667242278069,1,https://id.wikipedia.org/wiki/Botnet
+Q12,botnet komputer zombi,bm25,3,D58,Proksi terbuka,6.132387058943153,0,https://id.wikipedia.org/wiki/Proksi_terbuka
+Q12,botnet komputer zombi,bm25,4,D35,Serangan kegagalan layanan,4.717065925031331,0,https://id.wikipedia.org/wiki/Serangan_kegagalan_layanan
+Q12,botnet komputer zombi,bm25,5,D80,Spam,3.5150929918194143,0,https://id.wikipedia.org/wiki/Spam
+Q12,botnet komputer zombi,tfidf,1,D54,Botnet,0.4147674663777547,1,https://id.wikipedia.org/wiki/Botnet
+Q12,botnet komputer zombi,tfidf,2,D33,Komputer zombi,0.11183649750730461,1,https://id.wikipedia.org/wiki/Komputer_zombi
+Q12,botnet komputer zombi,tfidf,3,D35,Serangan kegagalan layanan,0.04209901227883204,0,https://id.wikipedia.org/wiki/Serangan_kegagalan_layanan
+Q12,botnet komputer zombi,tfidf,4,D58,Proksi terbuka,0.039747928094476935,0,https://id.wikipedia.org/wiki/Proksi_terbuka
+Q12,botnet komputer zombi,tfidf,5,D1,Keamanan komputer,0.02349386512732851,0,https://id.wikipedia.org/wiki/Keamanan_komputer
+Q12,botnet komputer zombi,semantic,1,D54,Botnet,0.7144729495048523,1,https://id.wikipedia.org/wiki/Botnet
+Q12,botnet komputer zombi,semantic,2,D33,Komputer zombi,0.7090746164321899,1,https://id.wikipedia.org/wiki/Komputer_zombi
+Q12,botnet komputer zombi,semantic,3,D20,Program bug bounty,0.5239742398262024,0,https://id.wikipedia.org/wiki/Program_bug_bounty
+Q12,botnet komputer zombi,semantic,4,D68,Malwer,0.48187005519866943,0,https://id.wikipedia.org/wiki/Malwer
+Q12,botnet komputer zombi,semantic,5,D133,Cacing komputer,0.4665905237197876,0,https://id.wikipedia.org/wiki/Cacing_komputer
+Q12,botnet komputer zombi,hybrid,1,D33,Komputer zombi,0.03252247488101534,1,https://id.wikipedia.org/wiki/Komputer_zombi
+Q12,botnet komputer zombi,hybrid,2,D54,Botnet,0.03252247488101534,1,https://id.wikipedia.org/wiki/Botnet
+Q12,botnet komputer zombi,hybrid,3,D35,Serangan kegagalan layanan,0.030330882352941176,0,https://id.wikipedia.org/wiki/Serangan_kegagalan_layanan
+Q12,botnet komputer zombi,hybrid,4,D133,Cacing komputer,0.02946912242686891,0,https://id.wikipedia.org/wiki/Cacing_komputer
+Q12,botnet komputer zombi,hybrid,5,D68,Malwer,0.028958333333333336,0,https://id.wikipedia.org/wiki/Malwer
+Q13,CVE-2022-30190,bm25,1,D41,CVE-2022-30190,8.766676045734348,1,https://id.wikipedia.org/wiki/CVE-2022-30190
+Q13,CVE-2022-30190,tfidf,1,D41,CVE-2022-30190,0.4456955216192764,1,https://id.wikipedia.org/wiki/CVE-2022-30190
+Q13,CVE-2022-30190,semantic,1,D41,CVE-2022-30190,0.542213499546051,1,https://id.wikipedia.org/wiki/CVE-2022-30190
+Q13,CVE-2022-30190,semantic,2,D39,Pengenal Peralatan Selular,0.4654083847999573,0,https://id.wikipedia.org/wiki/Pengenal_Peralatan_Selular
+Q13,CVE-2022-30190,semantic,3,D62,CVE-2021-22005,0.45040181279182434,0,https://id.wikipedia.org/wiki/CVE-2021-22005
+Q13,CVE-2022-30190,semantic,4,D108,Sandi Vigenère,0.4007830023765564,0,https://id.wikipedia.org/wiki/Sandi_Vigen%C3%A8re
+Q13,CVE-2022-30190,semantic,5,D87,Bilangan prima ilegal,0.39611196517944336,0,https://id.wikipedia.org/wiki/Bilangan_prima_ilegal
+Q13,CVE-2022-30190,hybrid,1,D41,CVE-2022-30190,0.03278688524590164,1,https://id.wikipedia.org/wiki/CVE-2022-30190
+Q13,CVE-2022-30190,hybrid,2,D39,Pengenal Peralatan Selular,0.016129032258064516,0,https://id.wikipedia.org/wiki/Pengenal_Peralatan_Selular
+Q13,CVE-2022-30190,hybrid,3,D62,CVE-2021-22005,0.015873015873015872,0,https://id.wikipedia.org/wiki/CVE-2021-22005
+Q13,CVE-2022-30190,hybrid,4,D108,Sandi Vigenère,0.015625,0,https://id.wikipedia.org/wiki/Sandi_Vigen%C3%A8re
+Q13,CVE-2022-30190,hybrid,5,D87,Bilangan prima ilegal,0.015384615384615385,0,https://id.wikipedia.org/wiki/Bilangan_prima_ilegal
+Q14,enkripsi basis data,bm25,1,D92,Enkripsi basis data,7.790030360218987,1,https://id.wikipedia.org/wiki/Enkripsi_basis_data
+Q14,enkripsi basis data,bm25,2,D11,Keamanan data-sentris,6.375211958556888,0,https://id.wikipedia.org/wiki/Keamanan_data-sentris
+Q14,enkripsi basis data,bm25,3,D112,Tokenisasi (keamanan data),5.834738974824642,0,https://id.wikipedia.org/wiki/Tokenisasi_(keamanan_data)
+Q14,enkripsi basis data,bm25,4,D32,Injeksi SQL,4.7837790365628585,0,https://id.wikipedia.org/wiki/Injeksi_SQL
+Q14,enkripsi basis data,bm25,5,D126,Privasi mesin pencari,4.584885334633152,0,https://id.wikipedia.org/wiki/Privasi_mesin_pencari
+Q14,enkripsi basis data,tfidf,1,D92,Enkripsi basis data,0.3349795955997185,1,https://id.wikipedia.org/wiki/Enkripsi_basis_data
+Q14,enkripsi basis data,tfidf,2,D99,Kunci (kriptografi),0.14553800117336727,0,https://id.wikipedia.org/wiki/Kunci_(kriptografi)
+Q14,enkripsi basis data,tfidf,3,D91,Enkripsi,0.13887889685665994,1,https://id.wikipedia.org/wiki/Enkripsi
+Q14,enkripsi basis data,tfidf,4,D93,Enkripsi ujung ke ujung,0.13513897620364548,0,https://id.wikipedia.org/wiki/Enkripsi_ujung_ke_ujung
+Q14,enkripsi basis data,tfidf,5,D11,Keamanan data-sentris,0.13354074954410922,0,https://id.wikipedia.org/wiki/Keamanan_data-sentris
+Q14,enkripsi basis data,semantic,1,D92,Enkripsi basis data,0.8470394611358643,1,https://id.wikipedia.org/wiki/Enkripsi_basis_data
+Q14,enkripsi basis data,semantic,2,D91,Enkripsi,0.7828288674354553,1,https://id.wikipedia.org/wiki/Enkripsi
+Q14,enkripsi basis data,semantic,3,D93,Enkripsi ujung ke ujung,0.7551597356796265,0,https://id.wikipedia.org/wiki/Enkripsi_ujung_ke_ujung
+Q14,enkripsi basis data,semantic,4,D99,Kunci (kriptografi),0.7241777181625366,0,https://id.wikipedia.org/wiki/Kunci_(kriptografi)
+Q14,enkripsi basis data,semantic,5,D11,Keamanan data-sentris,0.7134268879890442,0,https://id.wikipedia.org/wiki/Keamanan_data-sentris
+Q14,enkripsi basis data,hybrid,1,D92,Enkripsi basis data,0.03278688524590164,1,https://id.wikipedia.org/wiki/Enkripsi_basis_data
+Q14,enkripsi basis data,hybrid,2,D11,Keamanan data-sentris,0.0315136476426799,0,https://id.wikipedia.org/wiki/Keamanan_data-sentris
+Q14,enkripsi basis data,hybrid,3,D91,Enkripsi,0.03021353930031804,1,https://id.wikipedia.org/wiki/Enkripsi
+Q14,enkripsi basis data,hybrid,4,D93,Enkripsi ujung ke ujung,0.030158730158730156,0,https://id.wikipedia.org/wiki/Enkripsi_ujung_ke_ujung
+Q14,enkripsi basis data,hybrid,5,D126,Privasi mesin pencari,0.029083245521601686,0,https://id.wikipedia.org/wiki/Privasi_mesin_pencari
+Q15,privasi mesin pencari,bm25,1,D126,Privasi mesin pencari,14.51722725072621,1,https://id.wikipedia.org/wiki/Privasi_mesin_pencari
+Q15,privasi mesin pencari,bm25,2,D80,Spam,8.220011149928553,0,https://id.wikipedia.org/wiki/Spam
+Q15,privasi mesin pencari,bm25,3,D125,Jejak digital,7.146760713246798,1,https://id.wikipedia.org/wiki/Jejak_digital
+Q15,privasi mesin pencari,bm25,4,D91,Enkripsi,5.759150315088688,0,https://id.wikipedia.org/wiki/Enkripsi
+Q15,privasi mesin pencari,bm25,5,D7,Direktif NIS2,5.208365532881638,0,https://id.wikipedia.org/wiki/Direktif_NIS2
+Q15,privasi mesin pencari,tfidf,1,D126,Privasi mesin pencari,0.8189424313801695,1,https://id.wikipedia.org/wiki/Privasi_mesin_pencari
+Q15,privasi mesin pencari,tfidf,2,D80,Spam,0.07768767162854086,0,https://id.wikipedia.org/wiki/Spam
+Q15,privasi mesin pencari,tfidf,3,D19,Perlindungan data,0.07235028432405351,0,https://id.wikipedia.org/wiki/Perlindungan_data
+Q15,privasi mesin pencari,tfidf,4,D91,Enkripsi,0.06319462049668181,0,https://id.wikipedia.org/wiki/Enkripsi
+Q15,privasi mesin pencari,tfidf,5,D42,Data pribadi,0.041679986584417315,0,https://id.wikipedia.org/wiki/Data_pribadi
+Q15,privasi mesin pencari,semantic,1,D126,Privasi mesin pencari,0.8747917413711548,1,https://id.wikipedia.org/wiki/Privasi_mesin_pencari
+Q15,privasi mesin pencari,semantic,2,D93,Enkripsi ujung ke ujung,0.6465837955474854,0,https://id.wikipedia.org/wiki/Enkripsi_ujung_ke_ujung
+Q15,privasi mesin pencari,semantic,3,D97,Kriptografi kunci publik,0.6297242045402527,0,https://id.wikipedia.org/wiki/Kriptografi_kunci_publik
+Q15,privasi mesin pencari,semantic,4,D42,Data pribadi,0.6290944218635559,0,https://id.wikipedia.org/wiki/Data_pribadi
+Q15,privasi mesin pencari,semantic,5,D58,Proksi terbuka,0.6216943264007568,0,https://id.wikipedia.org/wiki/Proksi_terbuka
+Q15,privasi mesin pencari,hybrid,1,D126,Privasi mesin pencari,0.03278688524590164,1,https://id.wikipedia.org/wiki/Privasi_mesin_pencari
+Q15,privasi mesin pencari,hybrid,2,D42,Data pribadi,0.030330882352941176,0,https://id.wikipedia.org/wiki/Data_pribadi
+Q15,privasi mesin pencari,hybrid,3,D12,Keamanan jaringan,0.029857397504456328,0,https://id.wikipedia.org/wiki/Keamanan_jaringan
+Q15,privasi mesin pencari,hybrid,4,D93,Enkripsi ujung ke ujung,0.02964254577157803,0,https://id.wikipedia.org/wiki/Enkripsi_ujung_ke_ujung
+Q15,privasi mesin pencari,hybrid,5,D91,Enkripsi,0.029513888888888888,0,https://id.wikipedia.org/wiki/Enkripsi

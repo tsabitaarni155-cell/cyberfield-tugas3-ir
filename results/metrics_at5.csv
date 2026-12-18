@@ -1,0 +1,61 @@
+query_id,query,method,k,relevant_total,precision_at_k,recall_at_k,mrr_at_k,ap_at_k,hits
+Q01,keamanan jaringan,bm25,5,4,0.4,0.5,1.0,0.41666666666666663,2
+Q01,keamanan jaringan,tfidf,5,4,0.2,0.25,1.0,0.25,1
+Q01,keamanan jaringan,semantic,5,4,0.2,0.25,1.0,0.25,1
+Q01,keamanan jaringan,hybrid,5,4,0.4,0.5,1.0,0.375,2
+Q02,serangan kegagalan layanan,bm25,5,2,0.2,0.5,0.5,0.25,1
+Q02,serangan kegagalan layanan,tfidf,5,2,0.2,0.5,1.0,0.5,1
+Q02,serangan kegagalan layanan,semantic,5,2,0.2,0.5,1.0,0.5,1
+Q02,serangan kegagalan layanan,hybrid,5,2,0.2,0.5,1.0,0.5,1
+Q03,kriptografi kunci publik,bm25,5,5,0.8,0.8,1.0,0.8,4
+Q03,kriptografi kunci publik,tfidf,5,5,0.6,0.6,1.0,0.6,3
+Q03,kriptografi kunci publik,semantic,5,5,0.6,0.6,1.0,0.42000000000000004,3
+Q03,kriptografi kunci publik,hybrid,5,5,0.6,0.6,1.0,0.6,3
+Q04,autentikasi dua faktor,bm25,5,2,0.4,1.0,1.0,0.8333333333333333,2
+Q04,autentikasi dua faktor,tfidf,5,2,0.2,0.5,1.0,0.5,1
+Q04,autentikasi dua faktor,semantic,5,2,0.4,1.0,1.0,0.75,2
+Q04,autentikasi dua faktor,hybrid,5,2,0.4,1.0,1.0,1.0,2
+Q05,malware ransomware,bm25,5,6,0.4,0.3333333333333333,1.0,0.27999999999999997,2
+Q05,malware ransomware,tfidf,5,6,0.4,0.3333333333333333,1.0,0.4,2
+Q05,malware ransomware,semantic,5,6,0.6,0.5,1.0,0.55,3
+Q05,malware ransomware,hybrid,5,6,0.4,0.3333333333333333,1.0,0.4,2
+Q06,enkripsi ujung ke ujung,bm25,5,4,0.2,0.25,1.0,0.25,1
+Q06,enkripsi ujung ke ujung,tfidf,5,4,0.4,0.5,1.0,0.375,2
+Q06,enkripsi ujung ke ujung,semantic,5,4,0.6,0.75,1.0,0.6875,3
+Q06,enkripsi ujung ke ujung,hybrid,5,4,0.6,0.75,1.0,0.6875,3
+Q07,injeksi SQL,bm25,5,1,0.2,1.0,1.0,1.0,1
+Q07,injeksi SQL,tfidf,5,1,0.2,1.0,1.0,1.0,1
+Q07,injeksi SQL,semantic,5,1,0.2,1.0,1.0,1.0,1
+Q07,injeksi SQL,hybrid,5,1,0.2,1.0,1.0,1.0,1
+Q08,deteksi intrusi,bm25,5,3,0.4,0.6666666666666666,1.0,0.4666666666666666,2
+Q08,deteksi intrusi,tfidf,5,3,0.4,0.6666666666666666,1.0,0.5555555555555555,2
+Q08,deteksi intrusi,semantic,5,3,0.2,0.3333333333333333,1.0,0.3333333333333333,1
+Q08,deteksi intrusi,hybrid,5,3,0.2,0.3333333333333333,1.0,0.3333333333333333,1
+Q09,perlindungan data pribadi,bm25,5,4,0.4,0.5,1.0,0.5,2
+Q09,perlindungan data pribadi,tfidf,5,4,0.6,0.75,1.0,0.75,3
+Q09,perlindungan data pribadi,semantic,5,4,0.8,1.0,1.0,0.95,4
+Q09,perlindungan data pribadi,hybrid,5,4,0.6,0.75,1.0,0.6875,3
+Q10,audit keamanan komputer,bm25,5,3,0.4,0.6666666666666666,1.0,0.6666666666666666,2
+Q10,audit keamanan komputer,tfidf,5,3,0.4,0.6666666666666666,1.0,0.6666666666666666,2
+Q10,audit keamanan komputer,semantic,5,3,0.4,0.6666666666666666,1.0,0.5555555555555555,2
+Q10,audit keamanan komputer,hybrid,5,3,0.4,0.6666666666666666,1.0,0.6666666666666666,2
+Q11,phishing surel,bm25,5,2,0.4,1.0,1.0,0.8333333333333333,2
+Q11,phishing surel,tfidf,5,2,0.4,1.0,1.0,1.0,2
+Q11,phishing surel,semantic,5,2,0.4,1.0,1.0,0.7,2
+Q11,phishing surel,hybrid,5,2,0.4,1.0,1.0,0.8333333333333333,2
+Q12,botnet komputer zombi,bm25,5,2,0.4,1.0,1.0,1.0,2
+Q12,botnet komputer zombi,tfidf,5,2,0.4,1.0,1.0,1.0,2
+Q12,botnet komputer zombi,semantic,5,2,0.4,1.0,1.0,1.0,2
+Q12,botnet komputer zombi,hybrid,5,2,0.4,1.0,1.0,1.0,2
+Q13,CVE-2022-30190,bm25,5,1,0.2,1.0,1.0,1.0,1
+Q13,CVE-2022-30190,tfidf,5,1,0.2,1.0,1.0,1.0,1
+Q13,CVE-2022-30190,semantic,5,1,0.2,1.0,1.0,1.0,1
+Q13,CVE-2022-30190,hybrid,5,1,0.2,1.0,1.0,1.0,1
+Q14,enkripsi basis data,bm25,5,2,0.2,0.5,1.0,0.5,1
+Q14,enkripsi basis data,tfidf,5,2,0.4,1.0,1.0,0.8333333333333333,2
+Q14,enkripsi basis data,semantic,5,2,0.4,1.0,1.0,1.0,2
+Q14,enkripsi basis data,hybrid,5,2,0.4,1.0,1.0,0.8333333333333333,2
+Q15,privasi mesin pencari,bm25,5,2,0.4,1.0,1.0,0.8333333333333333,2
+Q15,privasi mesin pencari,tfidf,5,2,0.2,0.5,1.0,0.5,1
+Q15,privasi mesin pencari,semantic,5,2,0.2,0.5,1.0,0.5,1
+Q15,privasi mesin pencari,hybrid,5,2,0.2,0.5,1.0,0.5,1

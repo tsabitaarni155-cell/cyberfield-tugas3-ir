@@ -1,0 +1,16 @@
+query_id,query,query_type,ground_truth_doc_ids,relevance_criterion
+Q01,keamanan jaringan,umum,"D12;D25;D51;D57",Artikel yang berfokus pada keamanan jaringan dan perlindungan jaringan secara teknis.
+Q02,serangan kegagalan layanan,spesifik,"D35;D147",Artikel yang menjelaskan serangan penolakan layanan dan contoh gangguan ketersediaan layanan.
+Q03,kriptografi kunci publik,spesifik,"D82;D95;D97;D99;D105",Artikel yang berfokus pada kriptografi dan infrastruktur kunci publik atau implementasinya.
+Q04,autentikasi dua faktor,spesifik,"D40;D114",Artikel yang berkaitan langsung dengan autentikasi multi-faktor dan autentikasi modern.
+Q05,malware ransomware,umum,"D67;D68;D133;D136;D140;D141",Artikel tentang malware dan contoh keluarga perangkat lunak berbahaya termasuk ransomware.
+Q06,enkripsi ujung ke ujung,spesifik,"D82;D91;D93;D104",Artikel tentang enkripsi dan protokol kriptografi dengan fokus metode enkripsi.
+Q07,injeksi SQL,sangat spesifik,D32,Artikel khusus membahas serangan injeksi SQL.
+Q08,deteksi intrusi,spesifik,"D25;D43;D55",Artikel tentang sistem deteksi intrusi serta teknik anomali atau honeypot untuk deteksi.
+Q09,perlindungan data pribadi,umum,"D11;D19;D42;D47",Artikel berfokus pada perlindungan data dan konsekuensi kebocoran data pribadi.
+Q10,audit keamanan komputer,spesifik,"D4;D45;D48",Artikel tentang audit keamanan komputer serta pengelolaan keamanan informasi.
+Q11,phishing surel,spesifik,"D17;D74",Artikel langsung tentang pengelabuan dan penyamaran surel.
+Q12,botnet komputer zombi,spesifik,"D33;D54",Artikel tentang komputer zombi dan botnet.
+Q13,CVE-2022-30190,sangat spesifik,D41,Artikel yang mengulas CVE-2022-30190 secara langsung.
+Q14,enkripsi basis data,spesifik,"D91;D92",Artikel tentang enkripsi data dan enkripsi sistem basis data.
+Q15,privasi mesin pencari,spesifik,"D125;D126",Artikel tentang privasi pencarian dan jejak digital daring.

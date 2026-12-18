@@ -1,0 +1,26 @@
+# Python caches and local environment
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+*.log
+.DS_Store
+.ipynb_checkpoints/
+
+# Private deployment secrets
+.streamlit/secrets.toml
+
+# Model framework weights cache (downloaded by Hugging Face at runtime)
+.huggingface/
+models--*/
+*.safetensors
+*.bin
+
+# Keep verified lightweight embeddings and manifest in repository
+!cache/doc_embeddings.npz
+!cache/manifest.json
