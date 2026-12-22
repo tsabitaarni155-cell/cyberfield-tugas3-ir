@@ -85,3 +85,9 @@ Seluruh elemen UI dan copy Cyberfield disusun secara independen.
 GSAP menangani animasi dan Three.js menangani rotasi serta proyeksi titik yang digambar dengan Canvas. Aset tersedia lokal. JavaScript menggunakan komponen Streamlit sehingga tidak perlu layanan Node tambahan. Untuk membangun ulang peta setelah mengubah tools/map.js, pasang three@0.188.0 dan esbuild@0.28.2 melalui npm, lalu jalankan `npx esbuild tools/map.js --bundle --minify --outfile=web/map.js`. Jangan unggah node_modules.
 
 Ilustrasi gembok dibuat khusus dengan AI. Dokumentasi, laporan dan pratinjau statis versi lama disimpan untuk riwayat eksperimen. Gunakan app.py untuk tampilan terbaru. Lisensi font dan Three.js ada di web/vendor. Ketentuan GSAP tersedia di https://gsap.com/standard-license.
+
+## Pembaruan gulir Terakota V2
+
+Streamlit menampilkan komponen di dalam iframe dengan scrolling=no. Elemen #viewport memegang guliran vertikal, termasuk pada halaman Evaluasi, Metodologi dan Bandingkan. CSS touch-action pada peta membiarkan usapan vertikal menggulir halaman. Seret mendatar untuk memutar peta. Mode pengurangan gerakan mengikuti sistem operasi.
+
+Untuk memperbarui versi terakota pertama, salin app.py, web/index.html, web/app.js, web/style.css dan web/archive.webp sesuai susunan folder. Pertahankan berkas lain. Pindahkan kelimanya dalam satu commit agar Streamlit memuat paket yang konsisten. Uji setelah aplikasi selesai dimuat dengan menggulir ke Panduan pencarian, Peta artikel, lalu Kembali ke atas.

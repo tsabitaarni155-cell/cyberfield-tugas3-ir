@@ -54,7 +54,9 @@ function enter(selector) {
       },
     );
 }
+const view = $("#viewport");
 function go(id) {
+  $("#journey").hidden = id !== "home";
   page = id;
   for (const name of ["home", "compare", "eval", "method"])
     $("#" + name).hidden = name !== id;
@@ -70,8 +72,35 @@ function go(id) {
   if (response && request.page === page) render();
   if (pending) loading();
   if (id === "eval") evaluation();
-  scrollTo({ top: 0, behavior: "instant" });
-  enter("#" + id + " > *, #workspace:not([hidden]) form");
+  view.scrollTo({ top: 0, behavior: "instant" });
+  if (id === "home" && motion) {
+    gsap.fromTo(
+      ".intro > small,h1 span,h1 em,.intro p,form,.examples",
+      { y: 18, opacity: 0, clipPath: "inset(0 0 100% 0)" },
+      {
+        y: 0,
+        opacity: 1,
+        clipPath: "inset(-12% -4% -12% -4%)",
+        stagger: 0.06,
+        duration: 0.62,
+        ease: "power3.out",
+        overwrite: "auto",
+        clearProps: "clipPath,opacity,transform",
+      },
+    );
+    gsap.fromTo(
+      "figure",
+      { scale: 0.92, opacity: 0 },
+      {
+        scale: 1,
+        opacity: 1,
+        duration: 0.92,
+        ease: "power3.out",
+        overwrite: true,
+      },
+    );
+  } else enter("#" + id + " > *, #workspace:not([hidden]) form");
+  view.focus({ preventScroll: true });
 }
 function setBusy(value) {
   all("form button,form input,form select,.examples button").forEach(
@@ -323,7 +352,7 @@ function init() {
   };
   $("#saved").onclick = () => $("dialog").showModal();
   $("#close").onclick = () => $("dialog").close();
-  $("#up").onclick = () => scrollTo(0, 0);
+  $("#up").onclick = () => view.scrollTo(0, 0);
   function sync() {
     $("#saved span").textContent = saved.size;
     $("#bookmarks").innerHTML =
@@ -387,58 +416,106 @@ function init() {
   limit.onchange = () => {
     if (q.value.trim() && !pending) submit();
   };
-  go("home");
-  if (!motion) return;
-  new IntersectionObserver((entries, o) =>
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        enter("#atlas > div");
-        o.disconnect();
-      }
-    }),
-  ).observe($("#atlas"));
-  addEventListener(
-    "scroll",
-    () => {
-      $("#progress").style.transform =
-        "scaleX(" +
-        scrollY /
-          Math.max(1, document.documentElement.scrollHeight - innerHeight) +
-        ")";
-      if (page === "home" && scrollY < innerHeight)
-        gsap.to("figure img", {
-          y: Math.min(28, scrollY * 0.075),
-          duration: 0.45,
-          overwrite: "auto",
+  $("#lessons").innerHTML = Object.entries(names)
+    .map(
+      ([key, name], i) =>
+        `<details ${i === 0 ? "open" : ""}><summary><small>0${i + 1}</small>${name}</summary><p>${["Gunakan istilah khusus seperti “injeksi SQL” untuk menemukan artikel yang menyebutnya secara langsung.", "Cocok untuk menelusuri artikel yang menggunakan kombinasi kata serupa dengan kueri.", "Gunakan kalimat sehari-hari ketika kamu belum tahu istilah teknis yang tepat.", "Gabungkan kecocokan kata dan makna dalam satu daftar peringkat."][i]}</p><button class="link" data-try="${key}">Pilih metode ${icon("arrow")}</button></details>`,
+    )
+    .join("");
+  all("#lessons details").forEach(
+    (el) =>
+      (el.ontoggle = () => {
+        if (!el.open) return;
+        all("#lessons details").forEach((other) => {
+          if (other !== el) other.open = false;
         });
-    },
-    { passive: true },
+        if (motion)
+          gsap.from(el.querySelectorAll("p,button"), {
+            opacity: 0,
+            y: 6,
+            duration: 0.32,
+            stagger: 0.05,
+          });
+      }),
   );
-  if (matchMedia("(pointer:fine)").matches) {
-    document.onpointermove = (e) => {
-      const x = e.clientX / innerWidth - 0.5,
-        y = e.clientY / innerHeight - 0.5;
-      $("#cursor").style.opacity = e.target.closest(
-        "button,a,input,select,canvas,dialog",
-      )
-        ? 0
-        : 0.6;
-      gsap.to("#cursor", {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.2,
-        overwrite: true,
-      });
-      if (page === "home" && scrollY < innerHeight)
-        gsap.to("figure img", {
-          x: x * 18,
-          rotation: y * 3,
-          duration: 0.8,
-          overwrite: "auto",
-        });
-    };
-    document.onpointerleave = () => ($("#cursor").style.opacity = 0);
+  all("[data-jump]").forEach(
+    (b) =>
+      (b.onclick = () =>
+        $("#" + b.dataset.jump).scrollIntoView({ block: "start" })),
+  );
+  go("home");
+  installMotion();
+}
+function installMotion() {
+  const photo = $(".photo img");
+  let frame = 0;
+  function paint() {
+    frame = 0;
+    const y = view.scrollTop,
+      h = view.clientHeight;
+    $("#progress").style.transform =
+      "scaleX(" + y / Math.max(1, view.scrollHeight - h) + ")";
+    $("header").classList.toggle("scrolled", y > 40);
+    if (!motion || page !== "home") return;
+    const f = Math.min(1, y / h);
+    $("figure img").style.translate = "0 " + f * 34 + "px";
+    const box = $(".photo").getBoundingClientRect();
+    if (box.bottom > 0 && box.top < h) {
+      const t = (h - box.top) / (h + box.height);
+      photo.style.transform = "translateY(" + (t - 0.5) * 12 + "%) scale(1.15)";
+    }
   }
+  const update = () => {
+    if (!frame) frame = requestAnimationFrame(paint);
+  };
+  view.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe($("main"));
+  if (!motion) return;
+  const reveal = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        reveal.unobserve(e.target);
+        if (e.target.matches(".photo"))
+          gsap.from(e.target, {
+            clipPath: "inset(0 100% 0 0 round 24px)",
+            duration: 0.85,
+            ease: "power3.inOut",
+            clearProps: "clipPath",
+          });
+        else
+          gsap.from(e.target, {
+            opacity: 0,
+            y: 26,
+            duration: 0.66,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          });
+      }),
+    { root: view, threshold: 0.08 },
+  );
+  all(".photo,.lesson,#atlas>div").forEach((el) => reveal.observe(el));
+  if (!matchMedia("(pointer:fine)").matches) return;
+  const ring = $("#cursor"),
+    img = $("figure img");
+  const follow = (node, key, duration) =>
+    gsap.quickTo(node, key, { duration, ease: "power3.out" });
+  const x = follow(ring, "x", 0.23),
+    y = follow(ring, "y", 0.23),
+    tilt = follow(img, "rotation", 0.7),
+    shift = follow(img, "x", 0.7);
+  document.onpointermove = (e) => {
+    const active = e.target.closest("button,a,summary");
+    ring.style.opacity = e.target.closest("input,select,canvas,dialog") ? 0 : 1;
+    ring.classList.toggle("over", !!active);
+    x(e.clientX);
+    y(e.clientY);
+    if (page === "home" && view.scrollTop < innerHeight) {
+      tilt((e.clientY / innerHeight - 0.5) * 3);
+      shift((e.clientX / innerWidth - 0.5) * 20);
+    }
+  };
+  document.onpointerleave = () => (ring.style.opacity = 0);
 }
 addEventListener("message", (e) => {
   if (e.source !== parent || e.data?.type !== "streamlit:render") return;
