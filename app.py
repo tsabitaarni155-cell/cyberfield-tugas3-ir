@@ -10,7 +10,7 @@ header[data-testid=stHeader]{display:none}
 .stVerticalBlock{gap:0!important}iframe[title*="cyberfield"]{height:100vh!important;height:100dvh!important;width:100%!important;display:block;border:0}
 [data-stale=true]{opacity:1!important}</style>""", unsafe_allow_html=True)
 
-studio = declare_component("cyberfield_motion", path=str(ROOT / "web"))
+studio = declare_component("cyberfield_espresso", path=str(ROOT / "web"))
 state = st.session_state
 req = studio(data=catalog(), answer=state.get("answer"), key="lab", default=None)
 if req and req.get("id") != state.get("answer", {}).get("id"):

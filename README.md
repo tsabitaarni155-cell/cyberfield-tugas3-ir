@@ -91,3 +91,7 @@ Ilustrasi gembok dibuat khusus dengan AI. Dokumentasi, laporan dan pratinjau sta
 Streamlit menampilkan komponen di dalam iframe dengan scrolling=no. Elemen #viewport memegang guliran vertikal, termasuk pada halaman Evaluasi, Metodologi dan Bandingkan. CSS touch-action pada peta membiarkan usapan vertikal menggulir halaman. Seret mendatar untuk memutar peta. Mode pengurangan gerakan mengikuti sistem operasi.
 
 Untuk memperbarui versi terakota pertama, salin app.py, web/index.html, web/app.js, web/style.css dan web/archive.webp sesuai susunan folder. Pertahankan berkas lain. Pindahkan kelimanya dalam satu commit agar Streamlit memuat paket yang konsisten. Uji setelah aplikasi selesai dimuat dengan menggulir ke Panduan pencarian, Peta artikel, lalu Kembali ke atas.
+
+## Cyberfield Espresso V3
+
+Gunakan app.py seperti sebelumnya. File web/espresso.css mengatur tema dan web/motion.js mengatur transisi tombol, tampilan daftar kueri dan animasi berbasis posisi gulir. GSAP dan aset visual disajikan dari folder web. Buka Semua kueri untuk mencoba salah satu dari 15 pencarian dengan metode yang sedang aktif. Pengguna yang memilih pengurangan gerakan tetap bisa menelusuri seluruh konten. Jika ingin melihat perubahan preferensi gerakan, muat ulang aplikasi. Ilustrasi gembok kayu dibuat dengan AI.

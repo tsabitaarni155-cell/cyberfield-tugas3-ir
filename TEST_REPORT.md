@@ -8,3 +8,6 @@
 
 ## Terakota V2
 23 tes lulus. Chromium lokal dengan iframe scrolling=no diuji pada 390×844, 768×900, 1440×930, dan 1920×870. Gulir roda mouse pada desktop dan tablet, simulasi usap pada ponsel termasuk di atas peta, End, kembali ke atas, pencarian BM25 D32 dan gulir evaluasi berhasil. Lebar 768 memakai pengurangan gerakan. Model tidak diubah. Pengujian inferensi semantik pada laporan di atas berasal dari versi awal. Belum dipasang ke situs publik.
+
+## Espresso V3
+23 tes lulus. Chromium lokal diuji pada 390, 768, 1440 dan 1920 piksel. Uji mencakup roda mouse, tombol End, sentuhan simulasi di atas peta, mode pengurangan gerakan pada 768 px, pencarian BM25, dan guliran evaluasi. Memilih injeksi SQL dari daftar Semua kueri memunculkan D32. Berkas mesin pencarian dan penelitian tetap sama dengan V2. Model MiniLM tidak diuji ulang di V3. Belum dipasang di Streamlit Cloud.

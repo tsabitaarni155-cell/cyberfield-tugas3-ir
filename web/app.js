@@ -101,6 +101,7 @@ function go(id) {
     );
   } else enter("#" + id + " > *, #workspace:not([hidden]) form");
   view.focus({ preventScroll: true });
+  document.dispatchEvent(new Event("cf-route"));
 }
 function setBusy(value) {
   all("form button,form input,form select,.examples button").forEach(
@@ -386,6 +387,7 @@ function init() {
       sync();
     }
     if (d.example && !pending) {
+      if ($("#topics").open) $("#topics").close();
       q.value = queries[d.example];
       submit();
     }
@@ -445,6 +447,7 @@ function init() {
   );
   go("home");
   installMotion();
+  espresso();
 }
 function installMotion() {
   const photo = $(".photo img");
@@ -458,7 +461,7 @@ function installMotion() {
     $("header").classList.toggle("scrolled", y > 40);
     if (!motion || page !== "home") return;
     const f = Math.min(1, y / h);
-    $("figure img").style.translate = "0 " + f * 34 + "px";
+    $("figure img").style.translate = "0 " + f * 26 + "px";
     const box = $(".photo").getBoundingClientRect();
     if (box.bottom > 0 && box.top < h) {
       const t = (h - box.top) / (h + box.height);
@@ -471,30 +474,6 @@ function installMotion() {
   view.addEventListener("scroll", update, { passive: true });
   new ResizeObserver(update).observe($("main"));
   if (!motion) return;
-  const reveal = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        reveal.unobserve(e.target);
-        if (e.target.matches(".photo"))
-          gsap.from(e.target, {
-            clipPath: "inset(0 100% 0 0 round 24px)",
-            duration: 0.85,
-            ease: "power3.inOut",
-            clearProps: "clipPath",
-          });
-        else
-          gsap.from(e.target, {
-            opacity: 0,
-            y: 26,
-            duration: 0.66,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-          });
-      }),
-    { root: view, threshold: 0.08 },
-  );
-  all(".photo,.lesson,#atlas>div").forEach((el) => reveal.observe(el));
   if (!matchMedia("(pointer:fine)").matches) return;
   const ring = $("#cursor"),
     img = $("figure img");
