@@ -27,7 +27,10 @@ Buka `http://localhost:8501`. Saat pertama menguji Semantic Search atau Hybrid, 
 
 ```text
 app.py                     # app Streamlit / frontend entrypoint
-ui/styles.py               # tampilan editorial, design tokens, CSS responsif (390/768/1440px)
+web/                       # antarmuka terakota, visual, animasi, font dan pustaka lokal
+ui/service.py              # validasi, cache, proyeksi PCA dan pencarian
+tools/map.js               # sumber peta Three.js sebelum dibundel
+classic.py                 # antarmuka lama untuk pengujian regresi
 ui/components.py           # helper presentasi murni (HTML escaping, URL guard, overlap, bar metrik)
 src/                       # retrieval & model asli (jangan ubah untuk redesign)
 data/                      # dataset asli dan hasil preprocessing (148 dokumen)
@@ -43,7 +46,7 @@ DEPLOY.md                  # push GitHub & Streamlit Cloud
 ```
 
 ## Angka evaluasi
-Semua angka pada halaman Evaluasi diambil dari `results/summary_at5.csv` — tidak hardcode. Interpretasi memerlukan kehati-hatian karena label relevansi adalah penilaian berbasis topik, belum validasi multi-anotator.
+Semua angka pada halaman Evaluasi diambil dari berkas summary dan metrics untuk Top-5 dan Top-10 di `results/` — tidak hardcode. Interpretasi memerlukan kehati-hatian karena label relevansi adalah penilaian berbasis topik, belum validasi multi-anotator.
 
 ## Batasan
 - Repository tidak memuat bobot pretrained Sentence Transformers sehingga akses internet diperlukan saat model pertama kali diunduh di lingkungan baru.
@@ -70,6 +73,15 @@ Lihat [DEPLOY.md](DEPLOY.md). Target GitHub yang direncanakan adalah `tsabitaarn
 
 Seluruh elemen UI dan copy Cyberfield disusun secara independen.
 
-## Preview dan status pengujian
-- `docs/UI_PREVIEW.html` adalah contoh **visual statis** (tanpa fungsi pencarian). Buka untuk memeriksa arah desain sebelum menjalankan Streamlit.
-- `TEST_REPORT.md` menjelaskan pengujian yang sudah berjalan dan keterbatasan pengujian frontend di lingkungan offline.
+
+## Panduan Cyberfield Terakota
+
+1. Pilih BM25 untuk kata kunci atau Semantic Search untuk mencari berdasarkan makna. Klik contoh untuk langsung mencari. Mengganti metode atau jumlah hasil akan menjalankan ulang kueri yang terisi.
+2. Tekan ikon penanda untuk menyimpan artikel selama tab terbuka. Muat ulang akan menghapus daftar. Klik judul untuk membuka sumber Wikipedia. Tombol CSV menyimpan peringkat.
+3. Pilih Bandingkan untuk melihat empat daftar dan dokumen yang muncul di semuanya. Jika unduhan model gagal, hasil metode leksikal tetap tersedia dengan keterangan.
+4. Di Evaluasi pilih batas 5 atau 10, metrik, dan kueri. Top-10 hanya mencakup BM25 dan TF-IDF sesuai CSV. Top-15 tersedia untuk pencarian. Bagian bawah menyediakan rincian dan unduhan CSV.
+5. Di peta, seret titik atau pilih artikel dari daftar. Tiga artikel terkait berasal dari produk titik vektor dokumen ternormalisasi 384 dimensi. Proyeksi PCA tiga dimensi hanya digunakan untuk tampilan.
+
+GSAP menangani animasi dan Three.js menangani rotasi serta proyeksi titik yang digambar dengan Canvas. Aset tersedia lokal. JavaScript menggunakan komponen Streamlit sehingga tidak perlu layanan Node tambahan. Untuk membangun ulang peta setelah mengubah tools/map.js, pasang three@0.188.0 dan esbuild@0.28.2 melalui npm, lalu jalankan `npx esbuild tools/map.js --bundle --minify --outfile=web/map.js`. Jangan unggah node_modules.
+
+Ilustrasi gembok dibuat khusus dengan AI. Dokumentasi, laporan dan pratinjau statis versi lama disimpan untuk riwayat eksperimen. Gunakan app.py untuk tampilan terbaru. Lisensi font dan Three.js ada di web/vendor. Ketentuan GSAP tersedia di https://gsap.com/standard-license.

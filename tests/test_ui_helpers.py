@@ -127,7 +127,7 @@ def test_streamlit_app_pages_and_classical_search():
     apptest_mod = pytest.importorskip("streamlit.testing.v1")
     AppTest = apptest_mod.AppTest
 
-    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
+    at = AppTest.from_file(str(ROOT / "classic.py"), default_timeout=20).run()
     assert not at.exception
     assert not at.error
     landing_html = "\n".join(m.value for m in at.markdown)
