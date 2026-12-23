@@ -47,7 +47,7 @@ function enter(selector) {
         opacity: 1,
         y: 0,
         duration: 0.52,
-        stagger: 0.044,
+        stagger: {amount: .16},
         overwrite: true,
         ease: "power3.out",
         clearProps: "opacity,transform",
@@ -81,7 +81,7 @@ function go(id) {
   view.scrollTo({ top: 0, behavior: "instant" });
   if (id === "home" && motion) {
     gsap.fromTo(
-      ".intro > small,h1 span,h1 em,.intro p,form,.examples",
+      ".intro > small,h1 span,h1 em,.intro p",
       { y: 18, opacity: 0, clipPath: "inset(0 0 100% 0)" },
       {
         y: 0,
@@ -94,6 +94,7 @@ function go(id) {
         clearProps: "clipPath,opacity,transform",
       },
     );
+    enter("form,.examples");
     gsap.fromTo(
       "figure",
       { scale: 1.045, opacity: 0.2 },
@@ -110,6 +111,7 @@ function go(id) {
   document.dispatchEvent(new Event("cf-route"));
 }
 function setBusy(value) {
+  $("form").setAttribute("aria-busy", String(value));
   all("form button,form input,form select,.examples button").forEach(
     (el) => (el.disabled = value),
   );
@@ -232,6 +234,10 @@ function table(headers, rows) {
   );
 }
 function evaluation() {
+  // Sample the current visual position, including interrupted transitions.
+  const previous = new Map(all("#eval .track div").map(bar => [
+    bar.dataset.series, bar.getBoundingClientRect().width / (bar.parentElement.clientWidth || 1)
+  ]));
   const { summary, detail } = data.metrics[cutoff];
   const keys = Object.keys(summary[0]).slice(1),
     fields = ["precision_at_k", "recall_at_k", "mrr_at_k", "ap_at_k"];
@@ -252,7 +258,7 @@ function evaluation() {
  ${cutoff === 10 ? "<p>Data evaluasi Top-10 hanya tersedia untuk BM25 dan TF-IDF.</p>" : ""}<label>Kueri <select id="topic"><option value="">Semua kueri</option>${data.queries.map((x) => "<option>" + esc(x) + "</option>").join("")}</select></label>
  <div class="row">${axis.map((t, i) => `<button class="pill ${i === metric ? "active" : ""}" data-metric="${i}">${t}@${cutoff}</button>`).join("")}</div>
  <p>${topic && metric === 2 ? "Kebalikan peringkat hasil relevan pertama." : topic && metric === 3 ? "Presisi rata-rata untuk kueri terpilih." : desc[metric]}</p>
- ${values.map((d) => `<div class="row"><strong>${names[d.method]}</strong><span class="mono">${(+d[chartKey]).toFixed(4)}</span></div><div class="track"><div style="width:${100 * d[chartKey]}%"></div></div>`).join("")}
+ ${values.map((d) => `<div class="row"><strong>${names[d.method]}</strong><span class="mono">${(+d[chartKey]).toFixed(4)}</span></div><div class="track"><div data-series="${d.method}" style="width:100%;transform:scaleX(${+d[chartKey]})"></div></div>`).join("")}
  </div>${table(
    ["Metode", ...axis.map((x) => x + "@" + cutoff)],
    values.map((d) => [
@@ -291,13 +297,15 @@ function evaluation() {
       download([Object.keys(rows[0]), ...rows.map((d) => Object.values(d))]);
   };
   $("#filter").onchange();
-  if (motion)
-    gsap.from(".track div", {
-      scaleX: 0,
-      duration: 0.68,
-      stagger: 0.065,
-      ease: "power3.out",
+  if (motion) {
+    all("#eval .track div").forEach((bar, i) => {
+      const key = bar.dataset.series;
+      gsap.fromTo(bar, {scaleX: previous.get(key) ?? 0}, {
+        scaleX: +values[i][chartKey], duration: previous.has(key) ? .4 : .62,
+        delay: i * .035, ease: "power3.out", overwrite: true
+      });
     });
+  }
 }
 function init() {
   const { meta: m, papers, queries, neighbors } = data;
@@ -345,6 +353,18 @@ function init() {
     "beforeend",
     '<button id="reset">Atur ulang</button>',
   );
+  function focusSearch() {
+    q.focus({ preventScroll: true });
+    $("form").scrollIntoView({ block: "center" });
+  }
+  $("#fill-example").onclick = () => {
+    if (pending) return;
+    q.value = queries[0];
+    response = null;
+    out.innerHTML = "";
+    focusSearch();
+    q.select();
+  };
   $("#reset").onclick = () => {
     q.value = "";
     response = null;
@@ -382,7 +402,10 @@ function init() {
     const b = e.target.closest("button");
     if (!b) return;
     const d = b.dataset;
-    if (d.go) go(d.go);
+    if (d.go) {
+      go(d.go);
+      if (d.go === "compare" && b.closest(".flow")) focusSearch();
+    }
     if (d.save) {
       saved.has(d.save)
         ? saved.delete(d.save)
@@ -402,15 +425,20 @@ function init() {
       sel.onchange();
     }
     if (d.try) {
-      go("home");
-      q.focus();
+      if (pending) return;
+      response = null;
+      if (page !== "home") go("home");
+      out.innerHTML = "";
+      focusSearch();
     }
     if (d.method || d.try) {
       method = d.method || d.try;
       all("[data-method]").forEach((el) =>
         el.setAttribute("aria-pressed", el.dataset.method === method),
       );
-      if (d.method && q.value.trim() && !pending) submit();
+      document.dispatchEvent(new Event("cf-choice"));
+      if (d.method && response && request?.q === q.value.trim() && !pending)
+        submit();
     }
     if (d.k || d.metric) {
       if (d.k) cutoff = +d.k;
@@ -421,13 +449,19 @@ function init() {
       ).focus({ preventScroll: true });
     }
   });
+  q.addEventListener("input", () => {
+    if (response && request?.q !== q.value.trim()) {
+      response = null;
+      out.innerHTML = "";
+    }
+  });
   limit.onchange = () => {
-    if (q.value.trim() && !pending) submit();
+    if (response && request?.q === q.value.trim() && !pending) submit();
   };
   $("#lessons").innerHTML = Object.entries(names)
     .map(
       ([key, name], i) =>
-        `<details ${i === 0 ? "open" : ""}><summary><small>0${i + 1}</small>${name}</summary><p>${["Gunakan istilah khusus seperti “injeksi SQL” untuk menemukan artikel yang menyebutnya secara langsung.", "Cocok untuk menelusuri artikel yang menggunakan kombinasi kata serupa dengan kueri.", "Gunakan kalimat sehari-hari ketika kamu belum tahu istilah teknis yang tepat.", "Gabungkan kecocokan kata dan makna dalam satu daftar peringkat."][i]}</p><button class="link" data-try="${key}">Pilih metode ${icon("arrow")}</button></details>`,
+        `<details ${i === 0 ? "open" : ""}><summary><small>0${i + 1}</small>${name}</summary><p>${["Gunakan istilah khusus seperti “injeksi SQL” untuk menemukan artikel yang menyebutnya secara langsung.", "Cocok untuk menelusuri artikel yang menggunakan kombinasi kata serupa dengan kueri.", "Gunakan kalimat sehari-hari ketika kamu belum tahu istilah teknis yang tepat.", "Gabungkan kecocokan kata dan makna dalam satu daftar peringkat."][i]}</p><button class="link" data-try="${key}">Gunakan ${name} ${icon("arrow")}</button></details>`,
     )
     .join("");
   all("#lessons details").forEach(
@@ -456,7 +490,6 @@ function init() {
   espresso();
 }
 function installMotion() {
-  const photo = $(".photo img");
   let frame = 0;
   function paint() {
     frame = 0;
@@ -468,11 +501,6 @@ function installMotion() {
     if (!motion || page !== "home") return;
     const f = Math.min(1, y / h);
     $("figure img").style.translate = "0 " + f * 8 + "px";
-    const box = $(".photo").getBoundingClientRect();
-    if (box.bottom > 0 && box.top < h) {
-      const t = (h - box.top) / (h + box.height);
-      photo.style.transform = "translateY(" + (t - 0.5) * 12 + "%) scale(1.15)";
-    }
   }
   const update = () => {
     if (!frame) frame = requestAnimationFrame(paint);

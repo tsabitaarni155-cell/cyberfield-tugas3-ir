@@ -12,20 +12,11 @@ function espresso() {
         `<button data-example="${i}"><small>${String(i + 1).padStart(2, "0")}</small>${esc(text)} ${icon("arrow")}</button>`,
     )
     .join("");
-  $(".ribbon div").innerHTML = [
-    "BM25",
-    "TF-IDF",
-    "Semantic Search",
-    "Hybrid RRF",
-    "BM25",
-    "TF-IDF",
-  ]
-    .map((t) => `<span>${t}</span>`)
-    .join("");
   if (!motion) return;
+  installChoice();
   function rolls() {
     all(
-      "nav button,.primary,.jump button,.examples button,#methods button,#up,#lessons .link",
+      "nav button,.primary,.examples button,#methods button,#up,#lessons .link",
     ).forEach((button) => {
       if (button.querySelector(".roll")) return;
       const text = [...button.childNodes].find(
@@ -57,29 +48,8 @@ function espresso() {
   document.fonts.ready.then(syncNav);
   document.addEventListener("cf-route", syncNav);
   const hero = $(".hero"),
-    photo = $(".photo"),
-    guide = $("#guide"),
-    atlasSection = $("#atlas"),
-    ribbon = $(".ribbon div");
+    atlasSection = $("#atlas");
   const clamp = gsap.utils.clamp(0, 1);
-  const scene = gsap
-    .timeline({ paused: true })
-    .fromTo(
-      photo,
-      { clipPath: "inset(14% 12% 14% 12% round 80px)" },
-      {
-        clipPath: "inset(0% 0% 0% 0% round 18px)",
-        duration: 0.8,
-        ease: "power2.out",
-      },
-      0,
-    )
-    .fromTo(
-      ".lesson > small,.lesson h2,.lesson > p,#lessons details",
-      { y: 30, opacity: 0 },
-      { opacity: 1, y: 0, stagger: 0.055, duration: 0.49, ease: "power2.out" },
-      0.05,
-    );
   const map = gsap
     .timeline({ paused: true })
     .fromTo(
@@ -103,15 +73,8 @@ function espresso() {
     if (page === "home") {
       const f = clamp(y / hero.offsetHeight);
 
-      $(".intro").style.translate = "0 " + -f * 32 + "px";
+      hero.style.setProperty("--depth", f.toFixed(3));
       $("figure").style.translate = "0 " + f * 10 + "px";
-      const top = guide.getBoundingClientRect().top;
-      const t = clamp((h - top) / (h * 0.68));
-      scene.progress(end ? 1 : t);
-      ribbon.style.transform =
-        "translate3d(" +
-        -clamp((h - top + 160) / (h + 440)) * Math.min(620, innerWidth * 0.52) +
-        "px,0,0)";
     }
     if (!atlasSection.hidden)
       map.progress(
@@ -166,12 +129,13 @@ function espresso() {
     },
     { root: view },
   );
-  new MutationObserver(() =>
+  new MutationObserver(() => {
+    obs.disconnect();
     all("#results .entry").forEach((e, i) => {
       e.dataset.delay = i % 5;
       obs.observe(e);
-    }),
-  ).observe($("#results"), { childList: true });
+    });
+  }).observe($("#results"), { childList: true });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
@@ -214,10 +178,36 @@ function espresso() {
         gsap.to(b, {
           x: 0,
           y: 0,
-          duration: 0.54,
-          ease: "elastic.out(1,.55)",
+          duration: 0.32,
+          ease: "power3.out",
           overwrite: "auto",
         });
     }
   }
+}
+
+// Align a small terracotta index with the selected search method.
+function installChoice() {
+  const group = $("#methods");
+  const index = document.createElement("i");
+  index.className = "choice-index";
+  index.setAttribute("aria-hidden", "true");
+  group.append(index);
+  const align = (animate = false) => {
+    const selected = group.querySelector('[aria-pressed="true"]');
+    if (!selected || !selected.offsetWidth) return;
+    const left = selected.offsetLeft + selected.offsetWidth / 2 - 12;
+    const top = selected.offsetTop + selected.offsetHeight - 5;
+    gsap.killTweensOf(index);
+    if (!animate || top !== gsap.getProperty(index, "y")) {
+      gsap.set(index, {x:left, y:top});
+      if (animate) gsap.fromTo(index,{scaleX:0},{scaleX:1,duration:.26});
+    } else {
+      gsap.to(index, {x:left, scaleX:1, duration:.32, ease:"power3.out"});
+    }
+  };
+  new ResizeObserver(() => align()).observe(group);
+  document.fonts.ready.then(() => align());
+  document.addEventListener("cf-choice", () => align(true));
+  document.addEventListener("cf-route", () => align());
 }

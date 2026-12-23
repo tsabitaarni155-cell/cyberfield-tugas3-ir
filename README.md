@@ -76,7 +76,7 @@ Seluruh elemen UI dan copy Cyberfield disusun secara independen.
 
 ## Panduan Cyberfield Terakota
 
-1. Pilih BM25 untuk kata kunci atau Semantic Search untuk mencari berdasarkan makna. Klik contoh untuk langsung mencari. Mengganti metode atau jumlah hasil akan menjalankan ulang kueri yang terisi.
+1. Pilih BM25 untuk kata kunci atau Semantic Search untuk mencari berdasarkan makna. Klik contoh untuk langsung mencari. Setelah pencarian pertama, mengganti metode atau jumlah hasil akan memperbarui hasil kueri yang sama.
 2. Tekan ikon penanda untuk menyimpan artikel selama tab terbuka. Muat ulang akan menghapus daftar. Klik judul untuk membuka sumber Wikipedia. Tombol CSV menyimpan peringkat.
 3. Pilih Bandingkan untuk melihat empat daftar dan dokumen yang muncul di semuanya. Jika unduhan model gagal, hasil metode leksikal tetap tersedia dengan keterangan.
 4. Di Evaluasi pilih batas 5 atau 10, metrik, dan kueri. Top-10 hanya mencakup BM25 dan TF-IDF sesuai CSV. Top-15 tersedia untuk pencarian. Bagian bawah menyediakan rincian dan unduhan CSV.
@@ -86,16 +86,20 @@ GSAP menangani animasi dan Three.js menangani rotasi serta proyeksi titik yang d
 
 Ilustrasi gembok dibuat khusus dengan AI. Dokumentasi, laporan dan pratinjau statis versi lama disimpan untuk riwayat eksperimen. Gunakan app.py untuk tampilan terbaru. Lisensi font dan Three.js ada di web/vendor. Ketentuan GSAP tersedia di https://gsap.com/standard-license.
 
-## Pembaruan gulir Terakota V2
 
-Streamlit menampilkan komponen di dalam iframe dengan scrolling=no. Elemen #viewport memegang guliran vertikal, termasuk pada halaman Evaluasi, Metodologi dan Bandingkan. CSS touch-action pada peta membiarkan usapan vertikal menggulir halaman. Seret mendatar untuk memutar peta. Mode pengurangan gerakan mengikuti sistem operasi.
+## Studio V6
 
-Untuk memperbarui versi terakota pertama, salin app.py, web/index.html, web/app.js, web/style.css dan web/archive.webp sesuai susunan folder. Pertahankan berkas lain. Pindahkan kelimanya dalam satu commit agar Streamlit memuat paket yang konsisten. Uji setelah aplikasi selesai dimuat dengan menggulir ke Panduan pencarian, Peta artikel, lalu Kembali ke atas.
+Ekstrak paket lalu buka folder Cyberfield_Tugas3. Untuk Streamlit Community Cloud, unggah isi folder termasuk .streamlit ke akar repositori dan pilih app.py. Jangan mengekstrak ZIP di dalam folder web.
 
-## Cyberfield Espresso V3
+### Urutan demo
 
-Gunakan app.py seperti sebelumnya. File web/espresso.css mengatur tema dan web/motion.js mengatur transisi tombol, tampilan daftar kueri dan animasi berbasis posisi gulir. GSAP dan aset visual disajikan dari folder web. Buka Semua kueri untuk mencoba salah satu dari 15 pencarian dengan metode yang sedang aktif. Pengguna yang memilih pengurangan gerakan tetap bisa menelusuri seluruh konten. Jika ingin melihat perubahan preferensi gerakan, muat ulang aplikasi. Ilustrasi gembok kayu dibuat dengan AI.
+1. Pilih **Isi contoh** pada panduan atau ketik keamanan jaringan. Pilih BM25 dan tekan **Cari artikel**.
+2. Simpan satu artikel. Buka **Tersimpan** untuk membacanya kembali selama sesi halaman ini.
+3. Pilih **Bandingkan** dari hasil untuk menjalankan kueri yang sama dengan empat metode. Unduh CSV bila diperlukan.
+4. Di **Evaluasi**, ubah metrik atau kueri. Top 5 memuat empat metode. Top 10 hanya memuat BM25 dan TF-IDF sesuai data penelitian.
 
-## Cyberfield Archive V4
+### Acuan tampilan
 
-Gunakan app.py untuk Streamlit. Tema baru berada di web/archive.css. Gambar hero merupakan ilustrasi yang dibuat dengan AI. Untuk memperbarui Espresso V3 cukup gabungkan enam file dari ZIP pembaruan ke direktori utama tanpa menghapus file lainnya. Commit dan push perubahan secara bersamaan. Jika aplikasi masih menampilkan desain lama, muat ulang setelah Streamlit selesai menjalankan ulang aplikasi.
+Untuk mahasiswa dan penguji, fokus pertama adalah menemukan artikel. Beranda mengurutkan pencarian, panduan tetap, penjelasan metode, lalu peta artikel. Manrope untuk kontrol dan isi, Instrument Serif sebagai aksen judul. Latar kertas, cokelat gelap, dan terakota membedakan isi, navigasi, dan tindakan. Ilustrasi gembok dibuat dengan AI. Lebar isi maksimal 1550 px dengan margin adaptif. Tiga kolom langkah menjadi satu di ponsel.
+
+Garis penanda mengikuti pilihan metode dalam 320 ms. Grafik berpindah dari posisi terakhir dalam 400 ms. Angka menunjukkan nilai akhir sesuai CSV. Animasi mengikuti pengaturan pengurangan gerak saat halaman dimuat. Muat ulang setelah mengubah preferensi. Gulir utama tetap menggunakan #viewport. Gaya utama V6 ada di web/archive.css dan interaksi ada di web/motion.js serta web/app.js.

@@ -722,3 +722,157 @@ nav.sliding button {
     transition: none;
   }
 }
+.flow {
+  margin: clamp(40px, 5vw, 72px) 0;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.flow-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.flow h2 {
+  font-size: clamp(29px, 3vw, 46px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.052em;
+  margin: 0;
+}
+.flow ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  counter-reset: guide;
+}
+.flow li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  padding: 0 clamp(16px, 2.5vw, 44px) 0 clamp(69px, 6.6vw, 104px);
+  border-left: 1px solid var(--line);
+  counter-increment: guide;
+}
+.flow li:first-child {
+  padding-left: 52px;
+  border: 0;
+}
+.flow li:last-child {
+  padding-right: 0;
+}
+.flow li:before {
+  content: counter(guide, decimal-leading-zero);
+  position: absolute;
+  top: 0;
+  left: clamp(16px, 2.5vw, 44px);
+  font: 600 14px monospace;
+  color: #883416;
+  background: #f0dfd1;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.flow li:first-child:before {
+  left: 0;
+}
+.flow strong {
+  font-size: clamp(18px, 1.45vw, 23px);
+  letter-spacing: -0.035em;
+  line-height: 38px;
+}
+.flow p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 6px 0 10px;
+}
+.flow button {
+  font-size: 14px;
+  color: var(--clay);
+  margin-top: auto;
+  text-align: left;
+}
+.flow button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.flow svg {
+  width: 16px;
+  height: 16px;
+}
+.flow [data-jump] svg {
+  transform: rotate(90deg);
+}
+.flow-heading button {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 0 17px;
+  color: var(--brown);
+}
+.flow-heading button:hover {
+  background: white;
+}
+@media (max-width: 960px) {
+  .flow ol {
+    grid-template-columns: 1fr;
+    margin-top: 16px;
+  }
+  .flow li,
+  .flow li:first-child {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 18px 0 12px 52px;
+  }
+  .flow li:before {
+    left: 0;
+    top: 18px;
+  }
+  .flow p {
+    margin: 2px 0;
+    max-width: 68ch;
+  }
+}
+
+/* Studio 6 — index, search feedback and accessible dialogs */
+#methods {position:relative}
+.choice-index {position:absolute;left:0;top:0;width:24px;height:2px;border-radius:2px;background:#ffae77;pointer-events:none}
+#eval .track div {transform-origin:left center}
+#eval .mono {font-variant-numeric:tabular-nums}
+header :focus-visible {outline:2px solid var(--apricot);outline-offset:3px}
+main :is(button,a,summary,select):focus-visible, dialog button:focus-visible {outline:3px solid var(--clay);outline-offset:3px}
+dialog {overscroll-behavior:contain}
+dialog button[aria-label^="Tutup"] {min-width:44px;min-height:44px}
+@media (pointer:coarse) {
+  #methods button,.examples button,nav button,.pill {min-height:44px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  form {transition:box-shadow .2s,border-color .2s}
+  form:focus-within {border-color:#b55d3f;box-shadow:0 0 0 3px #b55d3f1a,0 15px 34px #35180d0d}
+  form[aria-busy=true] .primary svg {animation:scan .95s ease-in-out infinite alternate}
+  .flow button svg,#topic-list button svg {transition:translate .18s ease-out}
+  :is(.flow,#topic-list) button:is(:hover,:focus-visible) svg {translate:3px -2px}
+  button:active:not(:disabled) {scale:.975;transition-duration:.1s}
+  dialog[open] {animation:sheet .32s cubic-bezier(.22,1,.36,1)}
+  dialog[open]::backdrop {animation:shade .22s ease-out}
+  dialog[open] :is(#bookmarks,#topic-list) {animation:sheet .38s .035s backwards}
+  .entry:focus-within {background:#a43c1c09}
+  #lessons details::details-content {transition:block-size .28s cubic-bezier(.22,1,.36,1),content-visibility .28s allow-discrete;interpolate-size:allow-keywords;overflow:clip}
+  @supports (interpolate-size:allow-keywords) {
+    #lessons details::details-content {block-size:0}
+    #lessons details[open]::details-content {block-size:auto}
+  }
+  @keyframes sheet {from {opacity:0;translate:0 15px}}
+  @keyframes shade {from {opacity:0}}
+  @keyframes scan {to {translate:3px -3px;opacity:.65}}
+}
+@media (prefers-reduced-motion:reduce) {
+  #viewport {scroll-behavior:auto!important}
+  #cursor {display:none}
+  *,*::before,*::after,dialog::backdrop {transition:none!important;animation:none!important}
+}

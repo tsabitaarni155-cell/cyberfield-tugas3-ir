@@ -179,63 +179,6 @@ button:focus-visible .roll b {
   background: #c3532920;
   scale: 1.95;
 }
-.ribbon {
-  overflow: hidden;
-  padding: 18px 0 46px;
-  mask-image: linear-gradient(90deg, transparent, #000 6% 95%, transparent);
-}
-.ribbon div {
-  display: flex;
-  width: max-content;
-  align-items: center;
-}
-.ribbon span {
-  display: flex;
-  align-items: center;
-  letter-spacing: -0.065em;
-  font-size: clamp(36px, 5.2vw, 88px);
-  font-weight: 520;
-  color: var(--brown);
-}
-.ribbon span:nth-child(even) {
-  font: italic clamp(45px, 6.3vw, 100px) Instrument;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.ribbon span:after {
-  content: "";
-  height: 0.48em;
-  width: 0.48em;
-  margin: 0 0.52em;
-  display: inline-block;
-  background: var(--clay);
-  clip-path: polygon(
-    0 45%,
-    38% 45%,
-    12% 18%,
-    19% 11%,
-    45% 38%,
-    45% 0,
-    55% 0,
-    55% 38%,
-    82% 11%,
-    89% 18%,
-    62% 45%,
-    100% 45%,
-    100% 55%,
-    62% 55%,
-    89% 82%,
-    82% 89%,
-    55% 62%,
-    55% 100%,
-    45% 100%,
-    45% 62%,
-    19% 89%,
-    12% 82%,
-    38% 55%,
-    0 55%
-  );
-}
 #guide {
   background: var(--dark);
   border-radius: 28px;
@@ -348,9 +291,6 @@ dialog[open] {
     padding: 18px;
     border-radius: 22px;
   }
-  .ribbon {
-    padding: 8px 0 25px;
-  }
   .lesson h2 {
     font-size: 39px;
   }
@@ -390,12 +330,40 @@ dialog[open] {
     transform: none !important;
   }
 }
-.hero{background:var(--paper);overflow:clip}
-figure{background:var(--paper);mix-blend-mode:normal}
-figure img{mix-blend-mode:multiply;filter:brightness(1.015)}
-.orbit{overflow:hidden;border-radius:100%;line-height:0}
-.orbit svg{display:block;width:100%}
-#browse svg{width:14px;height:14px}
-#browse{gap:5px}
-#viewport:focus-visible{outline:none}
-@media(max-width:600px){figure{right:0;width:38%}}
+.hero {
+  background: var(--paper);
+  overflow: clip;
+}
+figure {
+  background: var(--paper);
+  mix-blend-mode: normal;
+}
+figure img {
+  mix-blend-mode: multiply;
+  filter: brightness(1.015);
+}
+.orbit {
+  overflow: hidden;
+  border-radius: 100%;
+  line-height: 0;
+}
+.orbit svg {
+  display: block;
+  width: 100%;
+}
+#browse svg {
+  width: 14px;
+  height: 14px;
+}
+#browse {
+  gap: 5px;
+}
+#viewport:focus-visible {
+  outline: none;
+}
+@media (max-width: 600px) {
+  figure {
+    right: 0;
+    width: 38%;
+  }
+}
