@@ -11,3 +11,6 @@
 
 ## Espresso V3
 23 tes lulus. Chromium lokal diuji pada 390, 768, 1440 dan 1920 piksel. Uji mencakup roda mouse, tombol End, sentuhan simulasi di atas peta, mode pengurangan gerakan pada 768 px, pencarian BM25, dan guliran evaluasi. Memilih injeksi SQL dari daftar Semua kueri memunculkan D32. Berkas mesin pencarian dan penelitian tetap sama dengan V2. Model MiniLM tidak diuji ulang di V3. Belum dipasang di Streamlit Cloud.
+
+## Archive V4
+23 tes lokal lulus. Pemeriksaan Chromium mencakup navigasi dan beranda pada lebar 320, 390, 540, 768, 1024, 1366, 1440 dan 1920 piksel. Scroll, tombol End, sentuhan simulasi, posisi hasil pencarian BM25 dan perpindahan menu diperiksa secara lokal. Kode dan data penelitian sama dengan V3. Model semantik tidak diuji ulang atau diubah. Belum diterapkan ke situs publik.

@@ -58,10 +58,16 @@ const view = $("#viewport");
 function go(id) {
   $("#journey").hidden = id !== "home";
   page = id;
+  view.dataset.page = id;
+  all("nav button").forEach((b) => {
+    if (b.dataset.go === id) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
   for (const name of ["home", "compare", "eval", "method"])
     $("#" + name).hidden = name !== id;
   $("#workspace").hidden = !["home", "compare"].includes(id);
   $("#methods").hidden = id === "compare";
+  $(".method-label").hidden = id === "compare";
   $("#atlas").hidden = !["home", "method"].includes(id);
   $(".primary").innerHTML =
     (id === "compare" ? "Bandingkan" : "Cari artikel") + icon("arrow");
@@ -90,7 +96,7 @@ function go(id) {
     );
     gsap.fromTo(
       "figure",
-      { scale: 0.92, opacity: 0 },
+      { scale: 1.045, opacity: 0.2 },
       {
         scale: 1,
         opacity: 1,
@@ -297,9 +303,9 @@ function init() {
   const { meta: m, papers, queries, neighbors } = data;
   all("[data-icon]").forEach((el) => (el.outerHTML = icon(el.dataset.icon)));
   $(".intro p").innerHTML =
-    "Telusuri " +
+    "Cari di antara " +
     papers.length +
-    " artikel Wikipedia Bahasa Indonesia dan bandingkan empat metode pencarian.";
+    " artikel Wikipedia bahasa Indonesia dan bandingkan hasil dari empat metode pencarian.";
   $("#methods").innerHTML = Object.entries(names)
     .map(
       ([k, n]) =>
@@ -461,7 +467,7 @@ function installMotion() {
     $("header").classList.toggle("scrolled", y > 40);
     if (!motion || page !== "home") return;
     const f = Math.min(1, y / h);
-    $("figure img").style.translate = "0 " + f * 26 + "px";
+    $("figure img").style.translate = "0 " + f * 8 + "px";
     const box = $(".photo").getBoundingClientRect();
     if (box.bottom > 0 && box.top < h) {
       const t = (h - box.top) / (h + box.height);
@@ -490,8 +496,8 @@ function installMotion() {
     x(e.clientX);
     y(e.clientY);
     if (page === "home" && view.scrollTop < innerHeight) {
-      tilt((e.clientY / innerHeight - 0.5) * 3);
-      shift((e.clientX / innerWidth - 0.5) * 20);
+      tilt((e.clientY / innerHeight - 0.5) * 0.65);
+      shift((e.clientX / innerWidth - 0.5) * 12);
     }
   };
   document.onpointerleave = () => (ring.style.opacity = 0);

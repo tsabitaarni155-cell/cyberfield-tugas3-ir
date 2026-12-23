@@ -4,12 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Cyberfield</title>
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=4" />
     <script defer src="vendor/gsap.min.js"></script>
     <script defer src="map.js"></script>
-    <script defer src="app.js?v=3"></script>
+    <script defer src="app.js?v=4"></script>
     <link rel="stylesheet" href="espresso.css" />
     <script defer src="motion.js"></script>
+    <link rel="stylesheet" href="archive.css" />
   </head>
   <body>
     <div id="progress"></div>
@@ -21,29 +22,30 @@
       tabindex="0"
     >
       <header>
-        <button class="logo" data-go="home">
-          <svg
-            width="35"
-            height="36"
-            viewBox="0 0 36 36"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="4"
-          >
-            <path
-              d="M33 7L18 2 3 8v11q0 9 15 15l14-8M32 14 18 9l-9 4v6q0 5 9 8l13-6M25 18l-7-2-3 2 3 2Z"
-            /></svg
-          >Cyberfield
-        </button>
-        <nav>
-          <button data-go="home">Pencarian</button
-          ><button data-go="compare">Bandingkan</button
-          ><button data-go="eval">Evaluasi</button
-          ><button data-go="method">Metodologi</button>
-        </nav>
-        <button id="saved">
-          <i data-icon="save"></i> Tersimpan <span>0</span>
-        </button>
+        <div class="mast">
+          <button class="logo" data-go="home">
+            <svg
+              width="38"
+              height="38"
+              viewBox="0 0 40 40"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 12 20 3l18 9-18 9zM2 17l18 9 18-9v5l-18 9-18-9zM2 26l18 9 18-9v4l-18 9-18-9z"
+              /></svg
+            >Cyberfield
+          </button>
+          <nav aria-label="Menu utama">
+            <button data-go="home">Pencarian</button
+            ><button data-go="compare">Bandingkan</button
+            ><button data-go="eval">Evaluasi</button
+            ><button data-go="method">Metodologi</button>
+          </nav>
+          <button id="saved">
+            <i data-icon="save"></i> Tersimpan <span>0</span>
+          </button>
+        </div>
       </header>
       <main>
         <section id="home">
@@ -57,23 +59,9 @@
               </p>
             </div>
             <figure>
-              <div class="orbit" aria-hidden="true">
-                <svg viewBox="0 0 440 440">
-                  <circle
-                    cx="220"
-                    cy="220"
-                    r="205"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="9"
-                    stroke-dasharray="1 10.1"
-                  />
-                  <circle cx="220" cy="15" r="6" fill="#b74423" />
-                  <circle cx="220" cy="425" r="6" fill="#b74423" />
-                </svg>
-              </div>
               <img
-                src="lock.webp?v=3"
+                fetchpriority="high"
+                src="lock.webp?v=4"
                 alt="Gembok berlapis kayu cokelat, hitam dan terakota"
               />
             </figure>
@@ -103,6 +91,7 @@
               </button>
             </div>
             <div class="settings">
+              <span class="method-label">Metode</span>
               <div id="methods"></div>
               <label
                 >Jumlah hasil
@@ -120,7 +109,9 @@
         <div id="journey">
           <div class="jump">
             <button data-jump="guide"><span>↓</span> Panduan pencarian</button
-            ><button data-jump="atlas">Peta artikel <span>↘</span></button>
+            ><button data-jump="atlas">
+              Peta artikel <span><i data-icon="arrow"></i></span>
+            </button>
           </div>
           <div class="ribbon" aria-hidden="true"><div></div></div>
           <section id="guide">

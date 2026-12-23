@@ -95,3 +95,7 @@ Untuk memperbarui versi terakota pertama, salin app.py, web/index.html, web/app.
 ## Cyberfield Espresso V3
 
 Gunakan app.py seperti sebelumnya. File web/espresso.css mengatur tema dan web/motion.js mengatur transisi tombol, tampilan daftar kueri dan animasi berbasis posisi gulir. GSAP dan aset visual disajikan dari folder web. Buka Semua kueri untuk mencoba salah satu dari 15 pencarian dengan metode yang sedang aktif. Pengguna yang memilih pengurangan gerakan tetap bisa menelusuri seluruh konten. Jika ingin melihat perubahan preferensi gerakan, muat ulang aplikasi. Ilustrasi gembok kayu dibuat dengan AI.
+
+## Cyberfield Archive V4
+
+Gunakan app.py untuk Streamlit. Tema baru berada di web/archive.css. Gambar hero merupakan ilustrasi yang dibuat dengan AI. Untuk memperbarui Espresso V3 cukup gabungkan enam file dari ZIP pembaruan ke direktori utama tanpa menghapus file lainnya. Commit dan push perubahan secara bersamaan. Jika aplikasi masih menampilkan desain lama, muat ulang setelah Streamlit selesai menjalankan ulang aplikasi.

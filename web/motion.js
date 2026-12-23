@@ -3,7 +3,7 @@ function espresso() {
   const open = document.createElement("button");
   open.id = "browse";
   open.type = "button";
-  open.innerHTML = "Semua kueri "+icon("arrow");
+  open.innerHTML = "Semua kueri " + icon("arrow");
   $("#reset").before(open);
   open.onclick = () => $("#topics").showModal();
   $("#topic-list").innerHTML = data.queries
@@ -44,6 +44,18 @@ function espresso() {
     });
   }
   rolls();
+  const nav = $("nav");
+  function syncNav() {
+    const active = nav.querySelector(".active");
+    if (!active) return;
+    nav.style.setProperty("--at", active.offsetLeft + "px");
+    nav.style.setProperty("--length", active.offsetWidth + "px");
+    nav.classList.add("sliding");
+  }
+  syncNav();
+  new ResizeObserver(syncNav).observe(nav);
+  document.fonts.ready.then(syncNav);
+  document.addEventListener("cf-route", syncNav);
   const hero = $(".hero"),
     photo = $(".photo"),
     guide = $("#guide"),
@@ -90,9 +102,9 @@ function espresso() {
       end = view.scrollHeight - h - y < 3;
     if (page === "home") {
       const f = clamp(y / hero.offsetHeight);
-      $(".orbit svg").style.transform = "rotate(" + f * 78 + "deg)";
+
       $(".intro").style.translate = "0 " + -f * 32 + "px";
-      $("figure").style.translate = "0 " + -f * 16 + "px";
+      $("figure").style.translate = "0 " + f * 10 + "px";
       const top = guide.getBoundingClientRect().top;
       const t = clamp((h - top) / (h * 0.68));
       scene.progress(end ? 1 : t);
