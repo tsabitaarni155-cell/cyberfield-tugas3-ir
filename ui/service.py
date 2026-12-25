@@ -20,6 +20,21 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
+def pipeline(docs):
+    """Angka tahap penelitian untuk cerita bergulir. Semua dibaca dari berkas riset."""
+    index = json.loads((ROOT / "index/inverted_index.json").read_text("utf8"))["metadata"]
+    first = rows("evaluation/queries.csv")[0]
+    ranked = {m: [] for m in METHODS}
+    for r in rows("results/rankings_at5.csv"):
+        if r["query_id"] == first["query_id"]:
+            ranked[r["method"]].append(dict(id=r["doc_id"], title=r["title"], rank=int(r["rank"]),
+                                            score=float(r["score"]), relevant=r["relevant"] == "1"))
+    lengths = [int(d["doc_length"]) for d in docs]
+    return dict(lengths=lengths, tokens=sum(lengths), vocabulary=index["vocabulary_size"],
+                query=first["query"], relevant=first["ground_truth_doc_ids"].split(";"),
+                rankings=ranked)
+
+
 @st.cache_data(show_spinner=False)
 def catalog():
     meta = json.loads((ROOT / "cache/manifest.json").read_text("utf8"))
@@ -32,7 +47,7 @@ def catalog():
         neighbors = np.argsort(-sim, axis=1)[:, :3].tolist()
     assert len(xyz) == len(docs) == meta["n_documents"]
     return dict(
-        neighbors=neighbors, papers=[dict(title=d["title"], url=safe_url(d["url"]), id=d["doc_id"], xyz=p.tolist())
+        pipeline=pipeline(docs), neighbors=neighbors, papers=[dict(title=d["title"], url=safe_url(d["url"]), id=d["doc_id"], xyz=p.tolist())
                 for d, p in zip(docs, xyz)],
         queries=[d["query"] for d in rows("evaluation/queries.csv")],
         metrics={str(k): dict(summary=rows(f"results/summary_at{k}.csv"),

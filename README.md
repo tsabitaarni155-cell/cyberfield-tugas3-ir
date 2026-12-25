@@ -27,9 +27,9 @@ Buka `http://localhost:8501`. Saat pertama menguji Semantic Search atau Hybrid, 
 
 ```text
 app.py                     # app Streamlit / frontend entrypoint
-web/                       # antarmuka terakota, visual, animasi, font dan pustaka lokal
+web/                       # antarmuka V7: index.html, style.css, app.js, story.js, motion.js, map.js, icons.js
 ui/service.py              # validasi, cache, proyeksi PCA dan pencarian
-tools/map.js               # sumber peta Three.js sebelum dibundel
+tools/render-cards.html    # perender ilustrasi 148 kartu (WebGL2, tanpa pustaka)
 classic.py                 # antarmuka lama untuk pengujian regresi
 ui/components.py           # helper presentasi murni (HTML escaping, URL guard, overlap, bar metrik)
 src/                       # retrieval & model asli (jangan ubah untuk redesign)
@@ -70,36 +70,54 @@ Lihat [DEPLOY.md](DEPLOY.md). Target GitHub yang direncanakan adalah `tsabitaarn
 ## Referensi visual (inspirasi, bukan salinan)
 - https://www.copyhaste.app/
 - https://www.identia.com/
+- https://pechschwarz.com/
 
 Seluruh elemen UI dan copy Cyberfield disusun secara independen.
 
 
-## Panduan Cyberfield Terakota
+## Panduan penggunaan
 
-1. Pilih BM25 untuk kata kunci atau Semantic Search untuk mencari berdasarkan makna. Klik contoh untuk langsung mencari. Setelah pencarian pertama, mengganti metode atau jumlah hasil akan memperbarui hasil kueri yang sama.
-2. Tekan ikon penanda untuk menyimpan artikel selama tab terbuka. Muat ulang akan menghapus daftar. Klik judul untuk membuka sumber Wikipedia. Tombol CSV menyimpan peringkat.
-3. Pilih Bandingkan untuk melihat empat daftar dan dokumen yang muncul di semuanya. Jika unduhan model gagal, hasil metode leksikal tetap tersedia dengan keterangan.
-4. Di Evaluasi pilih batas 5 atau 10, metrik, dan kueri. Top-10 hanya mencakup BM25 dan TF-IDF sesuai CSV. Top-15 tersedia untuk pencarian. Bagian bawah menyediakan rincian dan unduhan CSV.
-5. Di peta, seret titik atau pilih artikel dari daftar. Tiga artikel terkait berasal dari produk titik vektor dokumen ternormalisasi 384 dimensi. Proyeksi PCA tiga dimensi hanya digunakan untuk tampilan.
+1. Ketik topik atau pilih contoh di hero, pilih metode, lalu tekan **Cari artikel**. Setelah pencarian pertama, mengganti metode atau jumlah hasil langsung memperbarui hasil kueri yang sama.
+2. Tekan ikon penanda untuk menyimpan artikel selama tab terbuka. Klik judul untuk membuka sumber Wikipedia. **Unduh CSV** menyimpan peringkat.
+3. **Bandingkan** menampilkan empat daftar berdampingan. Sorot satu artikel untuk melihat posisinya di kolom lain. Jika model gagal dimuat, hasil BM25 dan TF-IDF tetap tersedia dengan keterangan.
+4. **Evaluasi** menyediakan batas 5 atau 10, empat metrik, dan pilihan kueri. Top 10 hanya mencakup BM25 dan TF-IDF sesuai CSV.
+5. **Metodologi** merangkum lima tahap penelitian dan parameternya. Di peta, tiga artikel terkait dihitung dari vektor asli 384 dimensi, sedangkan proyeksi PCA hanya untuk tampilan.
 
-GSAP menangani animasi dan Three.js menangani rotasi serta proyeksi titik yang digambar dengan Canvas. Aset tersedia lokal. JavaScript menggunakan komponen Streamlit sehingga tidak perlu layanan Node tambahan. Untuk membangun ulang peta setelah mengubah tools/map.js, pasang three@0.188.0 dan esbuild@0.28.2 melalui npm, lalu jalankan `npx esbuild tools/map.js --bundle --minify --outfile=web/map.js`. Jangan unggah node_modules.
+## Studio V7
 
-Ilustrasi gembok dibuat khusus dengan AI. Dokumentasi, laporan dan pratinjau statis versi lama disimpan untuk riwayat eksperimen. Gunakan app.py untuk tampilan terbaru. Lisensi font dan Three.js ada di web/vendor. Ketentuan GSAP tersedia di https://gsap.com/standard-license.
+### Alur beranda
 
+Hero dan pencarian, hasil, pernyataan singkat, **alur proyek** (Korpus, Indeks, Vektor, Peringkat, Evaluasi), empat metode, ringkasan evaluasi, lalu peta artikel.
 
-## Studio V6
+Alur proyek digerakkan oleh guliran. Satu kartu mewakili satu artikel, dan semua posisi berasal dari data penelitian:
 
-Ekstrak paket lalu buka folder Cyberfield_Tugas3. Untuk Streamlit Community Cloud, unggah isi folder termasuk .streamlit ke akar repositori dan pilih app.py. Jangan mengekstrak ZIP di dalam folder web.
+| Tahap | Sumber |
+|---|---|
+| Korpus | 148 dokumen di `data/dataset_preprocessed.csv` |
+| Indeks | `doc_length` tiap dokumen, `vocabulary_size` di `index/inverted_index.json` |
+| Vektor | PCA dari `cache/doc_embeddings.npz` |
+| Peringkat dan Evaluasi | Kueri Q01 di `results/rankings_at5.csv` |
 
-### Urutan demo
+Data ini disiapkan oleh `pipeline()` di `ui/service.py` dan diuji di `tests/test_studio.py`. Diagram empat metode dihitung dari angka yang sama.
 
-1. Pilih **Isi contoh** pada panduan atau ketik keamanan jaringan. Pilih BM25 dan tekan **Cari artikel**.
-2. Simpan satu artikel. Buka **Tersimpan** untuk membacanya kembali selama sesi halaman ini.
-3. Pilih **Bandingkan** dari hasil untuk menjalankan kueri yang sama dengan empat metode. Unduh CSV bila diperlukan.
-4. Di **Evaluasi**, ubah metrik atau kueri. Top 5 memuat empat metode. Top 10 hanya memuat BM25 dan TF-IDF sesuai data penelitian.
+### Tampilan dan gerak
 
-### Acuan tampilan
+- Hitam `#0B0B0C`, putih `#FAFAFA`, dan satu aksen oranye `#FF5A1F`. Huruf Manrope. Wadah bersudut 20 px, kontrol 12 px.
+- Ikon berasal dari satu keluarga di `web/icons.js`.
+- Animasi memakai Canvas, CSS, Web Animations, dan View Transitions bawaan browser. Tidak ada pustaka JavaScript tambahan.
+- Gulir tetap milik browser di `#viewport`. Roda mouse dan sentuhan tidak dicegat.
+- Preferensi pengurangan gerak dihormati: animasi hilang dan alur proyek berpindah langsung antar tahap.
 
-Untuk mahasiswa dan penguji, fokus pertama adalah menemukan artikel. Beranda mengurutkan pencarian, panduan tetap, penjelasan metode, lalu peta artikel. Manrope untuk kontrol dan isi, Instrument Serif sebagai aksen judul. Latar kertas, cokelat gelap, dan terakota membedakan isi, navigasi, dan tindakan. Ilustrasi gembok dibuat dengan AI. Lebar isi maksimal 1550 px dengan margin adaptif. Tiga kolom langkah menjadi satu di ponsel.
+### Ilustrasi kartu
 
-Garis penanda mengikuti pilihan metode dalam 320 ms. Grafik berpindah dari posisi terakhir dalam 400 ms. Angka menunjukkan nilai akhir sesuai CSV. Animasi mengikuti pengaturan pengurangan gerak saat halaman dimuat. Muat ulang setelah mengubah preferensi. Gulir utama tetap menggunakan #viewport. Gaya utama V6 ada di web/archive.css dan interaksi ada di web/motion.js serta web/app.js.
+`hero.webp`, `hero-m.webp`, `macro.webp`, dan 30 frame di `web/film/` dirender dengan `tools/render-cards.html`. Deretannya berisi tepat 148 kartu. Kartu yang terangkat berada di urutan D12, D25, D51, dan D57, yaitu ground truth kueri Q01. Halaman tersebut menyediakan fungsi `render({w, h, spp, lift, ro, ta, zoom, focus})` yang menghasilkan gambar WebP.
+
+Lisensi font ada di `web/vendor`.
+
+### Jika server lokal tersendat
+
+Gunakan versi di `requirements.txt`. Pada transformers 5, pemantau berkas Streamlit memindai ribuan modul setelah model dimuat. Jika memakai versi itu, jalankan:
+
+```bash
+streamlit run app.py --server.fileWatcherType none
+```

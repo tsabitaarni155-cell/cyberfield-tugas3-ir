@@ -4,218 +4,159 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Cyberfield</title>
-    <link rel="stylesheet" href="style.css?v=6" />
-    <script defer src="vendor/gsap.min.js"></script>
-    <script defer src="map.js"></script>
-    <script defer src="app.js?v=6"></script>
-    <link rel="stylesheet" href="espresso.css?v=6" />
-    <script defer src="motion.js?v=6"></script>
-    <link rel="stylesheet" href="archive.css?v=6" />
+    <link rel="stylesheet" href="style.css?v=7" />
+    <script defer src="icons.js?v=7"></script>
+    <script defer src="map.js?v=7"></script>
+    <script defer src="story.js?v=7"></script>
+    <script defer src="motion.js?v=7"></script>
+    <script defer src="app.js?v=7"></script>
   </head>
   <body>
-    <div id="progress"></div>
-    <div id="cursor"></div>
-    <div
-      id="viewport"
-      role="region"
-      aria-label="Halaman Cyberfield"
-      tabindex="0"
-    >
+    <div id="viewport" role="region" aria-label="Halaman Cyberfield" tabindex="0">
       <header>
-        <div class="mast">
-          <button class="logo" data-go="home">
-            <svg
-              width="38"
-              height="38"
-              viewBox="0 0 40 40"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                d="M2 12 20 3l18 9-18 9zM2 17l18 9 18-9v5l-18 9-18-9zM2 26l18 9 18-9v4l-18 9-18-9z"
-              /></svg
-            >Cyberfield
-          </button>
-          <nav aria-label="Menu utama">
-            <button data-go="home">Pencarian</button
-            ><button data-go="compare">Bandingkan</button
-            ><button data-go="eval">Evaluasi</button
-            ><button data-go="method">Metodologi</button>
-          </nav>
-          <button id="saved">
-            <i data-icon="save"></i> Tersimpan <span>0</span>
-          </button>
-        </div>
+        <button class="logo" data-go="home" aria-label="Cyberfield, ke halaman pencarian">
+          <i data-icon="logo"></i><span>Cyberfield</span>
+        </button>
+        <nav aria-label="Menu utama">
+          <button data-go="home"><i data-icon="search"></i><span>Pencarian</span></button>
+          <button data-go="compare"><i data-icon="compare"></i><span>Bandingkan</span></button>
+          <button data-go="eval"><i data-icon="chart"></i><span>Evaluasi</span></button>
+          <button data-go="method"><i data-icon="flow"></i><span>Metodologi</span></button>
+        </nav>
+        <button id="saved" aria-label="Artikel tersimpan">
+          <i data-icon="save"></i><span class="word">Tersimpan</span><b>0</b>
+        </button>
       </header>
       <main>
         <section id="home">
           <div class="hero">
-            <div class="intro">
-              <small><b></b> LAB TEMU KEMBALI INFORMASI</small>
-              <h1><span>Jelajahi arsip</span><br /><em>keamanan siber.</em></h1>
-              <p>
-                Temukan artikel dari Wikipedia Bahasa Indonesia dan bandingkan
-                hasil dari empat metode pencarian.
-              </p>
+            <div class="scene">
+              <picture>
+                <source media="(max-width:900px)" srcset="hero-m.webp?v=7" />
+                <img
+                  fetchpriority="high"
+                  src="hero.webp?v=7"
+                  width="1920"
+                  height="1080"
+                  alt="Deretan 148 kartu arsip putih dengan empat kartu oranye yang terangkat"
+                />
+              </picture>
+              <canvas id="film" width="1200" height="675" aria-hidden="true"></canvas>
             </div>
-            <figure>
-              <img
-                fetchpriority="high"
-                src="lock.webp?v=6"
-                alt="Gembok berlapis kayu cokelat, hitam dan terakota"
-              />
-            </figure>
+            <div class="intro">
+              <h1><span class="ln"><span>Telusuri arsip</span></span> <span class="ln"><span>keamanan siber</span></span></h1>
+              <p>Artikel Wikipedia Bahasa Indonesia, diurutkan oleh empat metode pencarian. Ketik topik, pilih metode, lalu bandingkan hasilnya.</p>
+            </div>
+            <p class="legend"></p>
+            <div class="dock">
+            <form>
+              <div class="search">
+                <i data-icon="search"></i>
+                <input
+                  type="search"
+                  required
+                  maxlength="300"
+                  aria-label="Kueri pencarian"
+                  placeholder="Contoh: keamanan jaringan"
+                  autocomplete="off"
+                />
+                <button type="submit" class="primary">Cari artikel</button>
+              </div>
+              <div class="settings">
+                <div id="methods" role="group" aria-label="Metode pencarian"></div>
+                <label>Jumlah hasil
+                  <select id="limit" aria-label="Jumlah hasil">
+                    <option>5</option>
+                    <option>10</option>
+                    <option>15</option>
+                  </select></label>
+              </div>
+            </form>
+            <div class="examples"></div>
+            </div>
           </div>
         </section>
-        <section id="compare" hidden>
-          <small>02 / PERBANDINGAN</small>
-          <h2>Satu kueri, <em>empat metode.</em></h2>
+        <section id="compare" class="head" hidden>
+          <h2>Satu kueri, empat metode</h2>
           <p>
-            Periksa urutan artikel yang sama di tiap metode. Skor antar­metode
-            memiliki skala berbeda.
+            Lihat urutan artikel dari tiap metode berdampingan. Sorot atau sentuh satu artikel
+            untuk menemukan posisinya di kolom lain. Skala skor tiap metode berbeda, jadi
+            bandingkan peringkatnya, bukan angkanya.
           </p>
         </section>
         <div id="workspace">
-          <form>
-            <div class="search">
-              <i data-icon="search"></i
-              ><input
-                type="search"
-                required
-                maxlength="300"
-                aria-label="Kueri pencarian"
-                placeholder="Cari topik keamanan siber…"
-                autocomplete="off"
-              /><button type="submit" class="primary">
-                Cari artikel <i data-icon="arrow"></i>
-              </button>
-            </div>
-            <div class="settings">
-              <span class="method-label">Metode</span>
-              <div id="methods"></div>
-              <label
-                >Jumlah hasil
-                <select aria-label="Jumlah hasil">
-                  <option>5</option>
-                  <option>10</option>
-                  <option>15</option>
-                </select></label
-              >
-            </div>
-          </form>
-          <div class="examples"></div>
+          <div class="bar">
+          </div>
           <div id="results" aria-live="polite"></div>
         </div>
         <div id="journey">
-          <section class="flow" aria-labelledby="flow-title">
-            <div class="flow-heading">
-              <h2 id="flow-title">Cara mencari artikel</h2>
-              <button data-jump="atlas">
-                Lihat peta artikel <i data-icon="arrow"></i>
-              </button>
-            </div>
-            <ol>
-              <li>
-                <strong>Masukkan topik</strong>
-                <p>
-                  Ketik kata kunci seperti “keamanan jaringan” di kolom
-                  pencarian.
-                </p>
-                <button id="fill-example">
-                  Isi contoh <i data-icon="arrow"></i>
-                </button>
-              </li>
-              <li>
-                <strong>Pilih metode</strong>
-                <p>
-                  Mulai dengan BM25 untuk kata kunci atau gunakan Semantic
-                  Search untuk mencari berdasarkan makna.
-                </p>
-                <button data-jump="guide">
-                  Pelajari empat metode <i data-icon="arrow"></i>
-                </button>
-              </li>
-              <li>
-                <strong>Baca hasilnya</strong>
-                <p>
-                  Tekan <b>Cari artikel</b>, lalu pilih judul untuk membaca
-                  sumbernya. Gunakan <b>Bandingkan</b> untuk melihat peringkat
-                  dari keempat metode.
-                </p>
-                <button data-go="compare">
-                  Bandingkan metode <i data-icon="arrow"></i>
-                </button>
-              </li>
-            </ol>
+          <section class="statement">
+            <p data-fill></p>
           </section>
-          <section id="guide">
-            <div class="photo">
-              <img
-                src="archive.webp"
-                alt="Kaca pembesar di atas tumpukan kartu indeks terakota"
-                loading="lazy"
-              />
+          <section id="story" aria-label="Alur proyek"></section>
+          <section id="guide" aria-labelledby="guide-title">
+            <div class="guide-head">
+              <h2 id="guide-title" data-a="words">Pilih cara mengurutkan</h2>
+              <p data-a>
+                Keempat metode membaca arsip yang sama, tetapi menilai kecocokan dengan cara
+                berbeda. Diagram memakai angka asli dari kueri “keamanan jaringan”.
+              </p>
             </div>
-            <div class="lesson">
-              <small>PANDUAN PENCARIAN</small>
-              <h2>Pilih <em>metode.</em></h2>
-              <p>Buka nama metode untuk melihat kapan sebaiknya digunakan.</p>
-              <div id="lessons"></div>
-            </div>
+            <div id="lessons"></div>
           </section>
+          <section id="scores" aria-labelledby="scores-title"></section>
         </div>
-        <section id="eval" hidden></section>
-        <section id="method" hidden></section>
-        <section id="atlas">
-          <div>
-            <small>INDEKS / 3D</small>
-            <h2>Peta <em>artikel.</em></h2>
-            <p>
-              Setiap titik mewakili satu artikel. Geser mendatar untuk memutar
-              peta atau pilih judul untuk melihat artikel terkait.
+        <section id="eval" class="head" hidden></section>
+        <section id="method" class="head" hidden></section>
+        <section id="atlas" aria-labelledby="atlas-title">
+          <div class="atlas-side">
+            <h2 id="atlas-title" data-a="words">Peta artikel</h2>
+            <p data-a>
+              Setiap titik adalah satu artikel. Geser peta untuk memutar, lalu pilih titik atau
+              judul untuk melihat tiga artikel yang maknanya paling dekat.
             </p>
-            <label>Artikel terpilih<select id="paper"></select></label
-            ><a id="read" target="_blank" rel="noopener noreferrer"
-              >Buka Wikipedia ↗</a
-            >
+            <label for="paper">Artikel terpilih</label>
+            <select id="paper"></select>
+            <a id="read" class="ghost" target="_blank" rel="noopener noreferrer">Buka di Wikipedia <i data-icon="out"></i></a>
+            <h3>Artikel terkait</h3>
             <div id="near"></div>
           </div>
-          <div>
-            <canvas
-              aria-label="Proyeksi tiga dimensi embedding artikel"
-              role="img"
-            ></canvas>
-            <p class="hint">
-              Proyeksi PCA menyederhanakan jarak. Artikel terkait dihitung dari
-              vektor asli.
+          <div class="atlas-map">
+            <canvas id="map" role="img" aria-label="Peta 148 artikel berdasarkan kedekatan makna"></canvas>
+            <p>
+              Proyeksi PCA menyederhanakan jarak. Artikel terkait dihitung dari vektor asli.
             </p>
           </div>
         </section>
       </main>
       <footer>
-        Cyberfield &nbsp; / &nbsp; Tugas 3 · Temu Kembali Informasi
-        <button id="up">Kembali ke atas ↑</button>
+        <div class="foot">
+          <p>Tugas 3 Temu Kembali Informasi.<br />Artikel bersumber dari Wikipedia Bahasa Indonesia.</p>
+          <div class="foot-nav">
+            <button data-go="home">Pencarian</button>
+            <button data-go="compare">Bandingkan</button>
+            <button data-go="eval">Evaluasi</button>
+            <button data-go="method">Metodologi</button>
+          </div>
+          <button id="up">Kembali ke atas <i data-icon="up"></i></button>
+        </div>
+        <div class="wordmark" aria-hidden="true"><span>Cyberfield</span></div>
       </footer>
     </div>
-    <dialog aria-labelledby="saved-title">
+    <dialog id="shelf" aria-labelledby="saved-title">
       <div class="row">
         <h3 id="saved-title">Artikel tersimpan</h3>
-        <button id="close" aria-label="Tutup">✕</button>
+        <button data-close aria-label="Tutup"><i data-icon="close"></i></button>
       </div>
-      <p>Disimpan selama halaman ini terbuka.</p>
+      <p>Daftar ini hilang saat halaman dimuat ulang.</p>
       <div id="bookmarks"></div>
     </dialog>
     <dialog id="topics" aria-labelledby="topic-title">
       <div class="row">
-        <h3 id="topic-title">Pilih kueri penelitian</h3>
-        <button
-          aria-label="Tutup daftar"
-          onclick="this.closest('dialog').close()"
-        >
-          ✕
-        </button>
+        <h3 id="topic-title">Kueri penelitian</h3>
+        <button data-close aria-label="Tutup"><i data-icon="close"></i></button>
       </div>
-      <p>Pilih kueri untuk langsung mencari dengan metode aktif.</p>
+      <p>Pilih satu kueri untuk langsung mencarinya.</p>
       <div id="topic-list"></div>
     </dialog>
   </body>

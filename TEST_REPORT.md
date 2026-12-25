@@ -14,3 +14,13 @@
 
 ## Archive V4
 23 tes lokal lulus. Pemeriksaan Chromium mencakup navigasi dan beranda pada lebar 320, 390, 540, 768, 1024, 1366, 1440 dan 1920 piksel. Scroll, tombol End, sentuhan simulasi, posisi hasil pencarian BM25 dan perpindahan menu diperiksa secara lokal. Kode dan data penelitian sama dengan V3. Model semantik tidak diuji ulang atau diubah. Belum diterapkan ke situs publik.
+
+## Studio V7
+Diuji lokal pada 26 Desember 2026 dengan Python 3.10.6, Streamlit 1.57.0, sentence-transformers 5.6.0, transformers 5.12.1, dan torch 2.12.1. Versi ini berbeda dari yang dikunci di `requirements.txt`, dan versi yang dikunci belum diuji ulang.
+
+- 24 tes lulus, termasuk satu tes baru yang mencocokkan data alur proyek dengan mesin pencari dan ground truth.
+- Chrome lokal pada 1440 dan 390 piksel: BM25 untuk injeksi SQL memunculkan D32 di peringkat 1. Top 5 kueri keamanan jaringan sama dengan `results/rankings_at5.csv` untuk empat metode, baik di Pencarian maupun Bandingkan. Top 10, kueri kosong, istilah tidak dikenal, simpan artikel, unduh CSV, evaluasi, dan perpindahan halaman berfungsi.
+- Tata letak dan guliran cepat juga diperiksa pada 320, 768, 1280 (pengurangan gerak), dan 1920 piksel. Tidak ada geser mendatar.
+- Folder src, data, index, evaluation, cache, dan results tidak berubah.
+- Waktu pencarian BM25 setara V6 (sekitar 1 sampai 2 detik di laptop uji). Pencarian semantik pertama menunggu model dimuat sekitar 40 detik.
+- Belum diuji di Safari, Firefox, ponsel fisik, atau Streamlit Community Cloud.
